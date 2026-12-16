@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>注意書き | ネオブルータリズム図解の作り方</title>
+  <meta name="description" content="補足、注意、重要の3種類の注意書きを、HTML と CSS で作る方法を解説します。">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/nbz-diagram.css">
+  <style>
+    /* @nbz:note-custom */
+    .my-note {
+      --nbz-note-color: #ffffff;
+      --nbz-shadow-size: 0px;
+    }
+    /* @nbz:end */
+  </style>
+  <script src="../assets/site.js" defer></script>
+</head>
+<body>
+  <a class="site-skip" href="#main">本文へ移動</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__name" href="../index.html">ネオブルータリズム図解の作り方</a>
+      <nav aria-label="サイト内">
+        <a href="../index.html#parts">部品の一覧</a>
+        <a href="../basics.html">共通の仕組み</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main" id="main">
+    <h1>注意書き</h1>
+    <p class="site-lead">読み飛ばすと困ることを、本文から目立たせる囲みです。「補足」「注意」「重要」の3種類があります。</p>
+
+    <h2 id="sample">完成見本</h2>
+    <p>見本の右上の「CSSを外す」を押すと、HTML だけの表示と見比べられます。JavaScript が有効なときだけ出るボタンです。</p>
+
+    <!-- nbz:sample note -->
+    <aside class="nbz nbz-note" role="note">
+      <p class="nbz-note__label"><strong>補足</strong></p>
+      <p class="nbz-note__text">影の色は、枠線と同じ変数で決まります。変数を1つ変えると、両方の色がそろって変わります。</p>
+    </aside>
+    <aside class="nbz nbz-note nbz-note--caution" role="note">
+      <p class="nbz-note__label"><strong>注意</strong></p>
+      <p class="nbz-note__text">同じ名前のクラスがすでにあると、見た目が混ざります。貼り付ける前に、ページの中を検索してください。</p>
+    </aside>
+    <aside class="nbz nbz-note nbz-note--important" role="note">
+      <p class="nbz-note__label"><strong>重要</strong></p>
+      <p class="nbz-note__text">公開中のCSSを書き換える前に、元のファイルの控えを取ってください。</p>
+      <p class="nbz-note__text">控えがないと、上書きした内容を元に戻せなくなることがあります。</p>
+    </aside>
+    <!-- nbz:end -->
+
+    <h2 id="code">コピーできる HTML と CSS</h2>
+    <p>必要な種類の <code>aside</code> だけを使ってください。ほかの部品と違い、外枠の <code>figure</code> はいりません。</p>
+    <div class="site-code">
+      <p class="site-code__bar">HTML</p>
+      <pre tabindex="0"><code data-nbz-html="note">&lt;aside class="nbz nbz-note" role="note"&gt;
+  &lt;p class="nbz-note__label"&gt;&lt;strong&gt;補足&lt;/strong&gt;&lt;/p&gt;
+  &lt;p class="nbz-note__text"&gt;影の色は、枠線と同じ変数で決まります。変数を1つ変えると、両方の色がそろって変わります。&lt;/p&gt;
+&lt;/aside&gt;
+&lt;aside class="nbz nbz-note nbz-note--caution" role="note"&gt;
+  &lt;p class="nbz-note__label"&gt;&lt;strong&gt;注意&lt;/strong&gt;&lt;/p&gt;
+  &lt;p class="nbz-note__text"&gt;同じ名前のクラスがすでにあると、見た目が混ざります。貼り付ける前に、ページの中を検索してください。&lt;/p&gt;
+&lt;/aside&gt;
+&lt;aside class="nbz nbz-note nbz-note--important" role="note"&gt;
+  &lt;p class="nbz-note__label"&gt;&lt;strong&gt;重要&lt;/strong&gt;&lt;/p&gt;
+  &lt;p class="nbz-note__text"&gt;公開中のCSSを書き換える前に、元のファイルの控えを取ってください。&lt;/p&gt;
+  &lt;p class="nbz-note__text"&gt;控えがないと、上書きした内容を元に戻せなくなることがあります。&lt;/p&gt;
+&lt;/aside&gt;</code></pre>
+    </div>
+    <div class="site-code">
+      <p class="site-code__bar">CSS</p>
+      <pre tabindex="0"><code data-nbz-css="base note">/* 共通：変数と初期化 */
+.nbz {
+  --nbz-ink: #171717;
+  --nbz-paper: #fafafa;
+  --nbz-dot: #d4d4d4;
+  --nbz-card: #ffffff;
+  --nbz-main: #7dd3fc;
+  --nbz-sub: #f9a8d4;
+  --nbz-accent: #fcd34d;
+  --nbz-border-width: 2px;
+  --nbz-radius: 16px;
+  --nbz-shadow-size: 5px;
+  --nbz-border: var(--nbz-border-width) solid var(--nbz-ink);
+  --nbz-shadow: var(--nbz-shadow-size) var(--nbz-shadow-size) 0 var(--nbz-ink);
+
+  box-sizing: border-box;
+  margin: 0;
+  color: var(--nbz-ink);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+.nbz *,
+.nbz *::before,
+.nbz *::after {
+  box-sizing: border-box;
+}
+
+.nbz :where(p, ol, dl, dd) {
+  margin: 0;
+  padding: 0;
+}
+
+/* 注意書き */
+.nbz-note {
+  --nbz-note-color: var(--nbz-main);
+
+  margin-block: 2rem;
+  padding: 0 1.25rem 1rem;
+  border: var(--nbz-border);
+  border-radius: var(--nbz-radius);
+  background: var(--nbz-note-color);
+  box-shadow: var(--nbz-shadow);
+}
+
+.nbz-note--caution {
+  --nbz-note-color: var(--nbz-accent);
+}
+
+.nbz-note--important {
+  --nbz-note-color: var(--nbz-sub);
+}
+
+/* ラベルを高さの半分だけ上げて、枠線に重ねる */
+.nbz-note__label {
+  width: fit-content;
+  padding: 0 0.875em;
+  border: var(--nbz-border);
+  border-radius: 999px;
+  background: var(--nbz-card);
+  font-size: 0.875em;
+  font-weight: 700;
+  transform: translateY(-50%);
+}
+
+.nbz-note__text + .nbz-note__text {
+  margin-top: 0.5rem;
+}</code></pre>
+    </div>
+    <p>共通の変数も含んでいます。ほかの部品も使うなら、全部品をまとめた <a href="../assets/nbz-diagram.css">nbz-diagram.css</a> を読み込むと、重複せずに済みます。</p>
+
+    <h2 id="how">仕組み</h2>
+
+    <h3>種類は言葉で伝える</h3>
+    <p>3種類の違いは背景色にも出ますが、頼りにしているのはラベルの言葉です。「CSSを外す」を押すと、色がなくても「補足」「注意」「重要」で区別できることがわかります。ラベルを <code>strong</code>（重要さを表す要素）で囲んであるので、太字も残ります。ラベルを省いて色だけで使い分けるのは避けてください。</p>
+
+    <h3><code>aside</code> と <code>role="note"</code></h3>
+    <p><code>aside</code> は、本文の流れから少し外れた内容を表す要素です。ただ、そのままでは読み上げソフトがページの大きな区画として扱うことがあります。注意書きが多いページでは区画だらけになるので、<code>role="note"</code> で「注記」であることを示しています。</p>
+
+    <h3>ラベルを枠線に重ねる</h3>
+    <p>ラベルは囲みのいちばん上に置き、自分の高さの半分だけ上へずらしています。</p>
+    <div class="site-code">
+      <p class="site-code__bar">CSS（抜粋）</p>
+      <pre tabindex="0"><code data-nbz-excerpt>transform: translateY(-50%);</code></pre>
+    </div>
+    <p><code>translateY()</code> の割合は、その要素自身の高さが基準です。文字の大きさを変えても、ラベルの中心が枠線に重なります。ラベルが上へはみ出すので、囲みの外側には <code>margin-block: 2rem</code> で余白を取っています。</p>
+
+    <h3>種類ごとに変えるのは変数1つ</h3>
+    <p>枠線や余白は3種類に共通です。種類ごとのクラスでは、背景色の変数だけを差し替えています。</p>
+    <div class="site-code">
+      <p class="site-code__bar">CSS（抜粋）</p>
+      <pre tabindex="0"><code data-nbz-excerpt>.nbz-note--caution {
+  --nbz-note-color: var(--nbz-accent);
+}</code></pre>
+    </div>
+
+    <h2 id="custom">色や大きさの変え方</h2>
+    <table class="site-table">
+      <thead>
+        <tr><th scope="col">変数</th><th scope="col">変わるもの</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row"><code>--nbz-note-color</code></th><td>囲みの背景色</td></tr>
+        <tr><th scope="row"><code>--nbz-card</code></th><td>ラベルの背景色</td></tr>
+        <tr><th scope="row"><code>--nbz-radius</code></th><td>角の丸み</td></tr>
+        <tr><th scope="row"><code>--nbz-shadow-size</code></th><td>影のずれ幅</td></tr>
+      </tbody>
+    </table>
+    <p>全部品に共通する変数は<a href="../basics.html#variables">共通の仕組み</a>にまとめています。次は、背景を白にして影をなくし、控えめにした例です。</p>
+    <div class="site-code">
+      <p class="site-code__bar">CSS</p>
+      <pre tabindex="0"><code data-nbz-css="note-custom">.my-note {
+  --nbz-note-color: #ffffff;
+  --nbz-shadow-size: 0px;
+}</code></pre>
+    </div>
+
+    <!-- nbz:sample note-custom -->
+    <aside class="nbz nbz-note my-note" role="note">
+      <p class="nbz-note__label"><strong>参考</strong></p>
+      <p class="nbz-note__text">急いで読む必要のない情報は、このくらい控えめにすると本文の邪魔になりません。</p>
+    </aside>
+    <!-- nbz:end -->
+
+    <div class="site-code">
+      <p class="site-code__bar">HTML</p>
+      <pre tabindex="0"><code data-nbz-html="note-custom">&lt;aside class="nbz nbz-note my-note" role="note"&gt;
+  &lt;p class="nbz-note__label"&gt;&lt;strong&gt;参考&lt;/strong&gt;&lt;/p&gt;
+  &lt;p class="nbz-note__text"&gt;急いで読む必要のない情報は、このくらい控えめにすると本文の邪魔になりません。&lt;/p&gt;
+&lt;/aside&gt;</code></pre>
+    </div>
+    <p>影の大きさを 0 にするときは、<code>0</code> ではなく <code>0px</code> のように単位を付けておくと安全です。<code>calc()</code> の足し算や引き算の中では、単位のない 0 を長さとして扱えないためです。</p>
+
+    <h2 id="use">使いどころと、向かない場面</h2>
+    <h3>使いどころ</h3>
+    <ul>
+      <li>取り消せない操作や、失敗しやすい点を、その直前で知らせるとき</li>
+      <li>一部の読者だけに必要な補足を、本文から分けるとき</li>
+    </ul>
+    <h3>向かない場面</h3>
+    <ul>
+      <li>1つのページに何度も使うとき。どれも目立つと、本当に大事なものが埋もれます</li>
+      <li>全員が必ず読む説明を書くとき。囲みは読み飛ばされることもあるので、本文に書いてください</li>
+      <li>入力エラーのように、操作の結果を知らせるとき。この部品は、後から現れた内容を読み上げソフトに知らせる作りにはなっていません</li>
+    </ul>
+
+    <p class="site-next">次のページ：<a href="terms.html">用語カード</a></p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p>コードは MIT-0（著作権表示なしで使えます）、文章は <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> で公開しています。</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>手順 | ネオブルータリズム図解の作り方</title>
+  <meta name="description" content="決まった順番で進める作業を、番号と矢印つきの図にする方法を解説します。">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/nbz-diagram.css">
+  <style>
+    /* @nbz:steps-custom */
+    .my-steps {
+      --nbz-main: #a7f3d0;
+      --nbz-steps-gap: 1.5rem;
+      counter-reset: nbz-steps 4;
+    }
+    /* @nbz:end */
+  </style>
+  <script src="../assets/site.js" defer></script>
+</head>
+<body>
+  <a class="site-skip" href="#main">本文へ移動</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__name" href="../index.html">ネオブルータリズム図解の作り方</a>
+      <nav aria-label="サイト内">
+        <a href="../index.html#parts">部品の一覧</a>
+        <a href="../basics.html">共通の仕組み</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main" id="main">
+    <h1>手順</h1>
+    <p class="site-lead">決まった順番で進める作業を、番号と矢印でつないで見せる図です。途中の分岐はなく、上から順に進みます。</p>
+
+    <h2 id="sample">完成見本</h2>
+    <p>見本の右上の「CSSを外す」を押すと、HTML だけの表示と見比べられます。JavaScript が有効なときだけ出るボタンです。</p>
+
+    <!-- nbz:sample steps -->
+    <figure class="nbz nbz-figure">
+      <figcaption class="nbz-figure__caption">
+        <span class="nbz-figure__tag">手順</span>
+        自分のページに図を入れる
+      </figcaption>
+      <ol class="nbz-steps" role="list">
+        <li class="nbz-steps__item">
+          <div class="nbz-steps__body">
+            <strong>CSSファイルを保存する</strong>
+            <p class="nbz-steps__note">nbz-diagram.css を、HTMLと同じフォルダに置く</p>
+          </div>
+        </li>
+        <li class="nbz-steps__item">
+          <div class="nbz-steps__body">
+            <strong>ページから読み込む</strong>
+            <p class="nbz-steps__note">headの中にlinkタグを書く</p>
+          </div>
+        </li>
+        <li class="nbz-steps__item">
+          <div class="nbz-steps__body">
+            <strong>図のHTMLを貼り付ける</strong>
+            <p class="nbz-steps__note">図を置きたい場所に、見本のコードを入れる</p>
+          </div>
+        </li>
+        <li class="nbz-steps__item">
+          <div class="nbz-steps__body">
+            <strong>文字を書き換える</strong>
+            <p class="nbz-steps__note">クラス名は残し、文章だけを自分の内容に変える</p>
+          </div>
+        </li>
+      </ol>
+    </figure>
+    <!-- nbz:end -->
+
+    <h2 id="code">コピーできる HTML と CSS</h2>
+    <p>手順を増やすときは、<code>nbz-steps__item</code> の付いた <code>li</code> を複製します。補足がいらなければ、<code>nbz-steps__note</code> の行を消してください。</p>
+    <div class="site-code">
+      <p class="site-code__bar">HTML</p>
+      <pre tabindex="0"><code data-nbz-html="steps">&lt;figure class="nbz nbz-figure"&gt;
+  &lt;figcaption class="nbz-figure__caption"&gt;
+    &lt;span class="nbz-figure__tag"&gt;手順&lt;/span&gt;
+    自分のページに図を入れる
+  &lt;/figcaption&gt;
+  &lt;ol class="nbz-steps" role="list"&gt;
+    &lt;li class="nbz-steps__item"&gt;
+      &lt;div class="nbz-steps__body"&gt;
+        &lt;strong&gt;CSSファイルを保存する&lt;/strong&gt;
+        &lt;p class="nbz-steps__note"&gt;nbz-diagram.css を、HTMLと同じフォルダに置く&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/li&gt;
+    &lt;li class="nbz-steps__item"&gt;
+      &lt;div class="nbz-steps__body"&gt;
+        &lt;strong&gt;ページから読み込む&lt;/strong&gt;
+        &lt;p class="nbz-steps__note"&gt;headの中にlinkタグを書く&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/li&gt;
+    &lt;li class="nbz-steps__item"&gt;
+      &lt;div class="nbz-steps__body"&gt;
+        &lt;strong&gt;図のHTMLを貼り付ける&lt;/strong&gt;
+        &lt;p class="nbz-steps__note"&gt;図を置きたい場所に、見本のコードを入れる&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/li&gt;
+    &lt;li class="nbz-steps__item"&gt;
+      &lt;div class="nbz-steps__body"&gt;
+        &lt;strong&gt;文字を書き換える&lt;/strong&gt;
+        &lt;p class="nbz-steps__note"&gt;クラス名は残し、文章だけを自分の内容に変える&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/figure&gt;</code></pre>
+    </div>
+    <div class="site-code">
+      <p class="site-code__bar">CSS</p>
+      <pre tabindex="0"><code data-nbz-css="base figure steps">/* 共通：変数と初期化 */
+.nbz {
+  --nbz-ink: #171717;
+  --nbz-paper: #fafafa;
+  --nbz-dot: #d4d4d4;
+  --nbz-card: #ffffff;
+  --nbz-main: #7dd3fc;
+  --nbz-sub: #f9a8d4;
+  --nbz-accent: #fcd34d;
+  --nbz-border-width: 2px;
+  --nbz-radius: 16px;
+  --nbz-shadow-size: 5px;
+  --nbz-border: var(--nbz-border-width) solid var(--nbz-ink);
+  --nbz-shadow: var(--nbz-shadow-size) var(--nbz-shadow-size) 0 var(--nbz-ink);
+
+  box-sizing: border-box;
+  margin: 0;
+  color: var(--nbz-ink);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+.nbz *,
+.nbz *::before,
+.nbz *::after {
+  box-sizing: border-box;
+}
+
+.nbz :where(p, ol, dl, dd) {
+  margin: 0;
+  padding: 0;
+}
+
+/* 外枠 */
+.nbz-figure {
+  container-type: inline-size;
+  padding: 1.25rem;
+  border: var(--nbz-border);
+  border-radius: var(--nbz-radius);
+  background: var(--nbz-paper) radial-gradient(var(--nbz-dot) 1px, transparent 1px) 0 0 / 16px 16px;
+}
+
+.nbz-figure__caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-bottom: 1.25rem;
+  font-size: 1.125em;
+  font-weight: 700;
+}
+
+.nbz-figure__tag {
+  padding: 0.125em 0.75em;
+  border: var(--nbz-border);
+  border-radius: 999px;
+  background: var(--nbz-accent);
+  font-size: 0.75em;
+}
+
+/* 手順 */
+.nbz-steps {
+  --nbz-steps-gap: 2rem;
+
+  counter-reset: nbz-steps;
+  display: grid;
+  gap: var(--nbz-steps-gap);
+  list-style: none;
+}
+
+.nbz-steps__item {
+  counter-increment: nbz-steps;
+  position: relative;
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  border: var(--nbz-border);
+  border-radius: var(--nbz-radius);
+  background: var(--nbz-card);
+  box-shadow: var(--nbz-shadow);
+}
+
+.nbz-steps__item::before {
+  --nbz-inner-radius: calc(var(--nbz-radius) - var(--nbz-border-width));
+
+  content: counter(nbz-steps);
+  display: grid;
+  place-items: center;
+  border-right: var(--nbz-border);
+  border-radius: var(--nbz-inner-radius) 0 0 var(--nbz-inner-radius);
+  background: var(--nbz-main);
+  font-size: 1.25em;
+  font-weight: 700;
+}
+
+/* 次の手順へ向かう矢印 */
+.nbz-steps__item:not(:last-child)::after {
+  --nbz-line-start: calc(50% - var(--nbz-border-width) / 2);
+  --nbz-line-end: calc(50% + var(--nbz-border-width) / 2);
+
+  content: "";
+  position: absolute;
+  top: calc(100% + var(--nbz-border-width));
+  left: calc(1.75rem - 7px);
+  width: 14px;
+  height: var(--nbz-steps-gap);
+  background: var(--nbz-ink);
+  clip-path: polygon(
+    var(--nbz-line-start) 0,
+    var(--nbz-line-end) 0,
+    var(--nbz-line-end) calc(100% - 10px),
+    100% calc(100% - 10px),
+    50% 100%,
+    0 calc(100% - 10px),
+    var(--nbz-line-start) calc(100% - 10px)
+  );
+}
+
+.nbz-steps__body {
+  padding: 0.75rem 1rem;
+}
+
+.nbz-steps__body strong {
+  display: block;
+  font-weight: 700;
+}
+
+.nbz-steps__note {
+  font-size: 0.875em;
+}</code></pre>
+    </div>
+    <p>共通の変数も含んでいます。ほかの部品も使うなら、全部品をまとめた <a href="../assets/nbz-diagram.css">nbz-diagram.css</a> を読み込むと、重複せずに済みます。</p>
+
+    <h2 id="how">仕組み</h2>
+
+    <h3>順番は HTML が持つ</h3>
+    <p>手順は順番に意味があるので、番号つきリストの <code>ol</code> で書きます。「CSSを外す」を押しても、番号と順番は残ります。矢印は見た目を助ける飾りなので、HTML には書かず CSS で足しています。</p>
+    <p><code>role="list"</code> は、Safari の読み上げ機能への備えです。<code>list-style: none</code> で番号を消すと、リストとして読み上げられないことがあるため付けています。</p>
+
+    <h3>1つの箱を、番号と本文の2列に分ける</h3>
+    <p>番号の欄は、<code>::before</code>（HTML に書かずに CSS から足せる飾り用の要素）です。箱を CSS グリッド（縦横のマス目に要素を置く仕組み）で2列に分けると、左の列に番号、右の列に本文が入ります。</p>
+    <div class="site-code">
+      <p class="site-code__bar">CSS（抜粋）</p>
+      <pre tabindex="0"><code data-nbz-excerpt>position: relative;
+display: grid;
+grid-template-columns: 3.5rem minmax(0, 1fr);</code></pre>
+    </div>
+    <p>番号の欄は、本文が何行になっても箱と同じ高さに伸びます。グリッドでは、同じ段に並ぶ要素の高さが初期設定でそろうためです。</p>
+
+    <h3>内側の角丸は、枠線の分だけ小さくする</h3>
+    <p>番号の欄には背景色があるため、そのままでは箱の丸い角からはみ出します。そこで左側の2つの角にも丸みを付けています。</p>
+    <div class="site-code">
+      <p class="site-code__bar">CSS（抜粋）</p>
+      <pre tabindex="0"><code data-nbz-excerpt>--nbz-inner-radius: calc(var(--nbz-radius) - var(--nbz-border-width));</code></pre>
+    </div>
+    <p>内側の曲線は、外側より枠線の太さの分だけ小さな円になります。同じ値にすると、角にすき間が見えることがあります。</p>
+
+    <h3>矢印は箱と箱の間に置く</h3>
+    <p>矢印は <code>::after</code> で作り、<code>position: absolute</code> で箱のすぐ下に置いています。長さは、箱の間隔と同じ <code>--nbz-steps-gap</code> です。1つの変数を両方で使うので、間隔を変えても矢印が途切れません。</p>
+    <p>最後の手順には次がないため、<code>:not(:last-child)</code>（最後以外、という条件）で矢印を外しています。矢印の形の作り方は、<a href="flow.html#how">切り分けフロー図</a>で説明しています。</p>
+
+    <h2 id="custom">色や大きさの変え方</h2>
+    <table class="site-table">
+      <thead>
+        <tr><th scope="col">変数</th><th scope="col">変わるもの</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row"><code>--nbz-main</code></th><td>番号の欄の背景色</td></tr>
+        <tr><th scope="row"><code>--nbz-accent</code></th><td>図のラベルの背景色</td></tr>
+        <tr><th scope="row"><code>--nbz-steps-gap</code></th><td>箱の間隔と、矢印の長さ</td></tr>
+      </tbody>
+    </table>
+    <p>枠線や影など、全部品に共通する変数は<a href="../basics.html#variables">共通の仕組み</a>にまとめています。</p>
+    <p>長い手順を2つの図に分けるときは、続きの番号から始められます。<code>counter-reset</code> に書いた数の、次の番号から始まります。</p>
+    <div class="site-code">
+      <p class="site-code__bar">CSS</p>
+      <pre tabindex="0"><code data-nbz-css="steps-custom">.my-steps {
+  --nbz-main: #a7f3d0;
+  --nbz-steps-gap: 1.5rem;
+  counter-reset: nbz-steps 4;
+}</code></pre>
+    </div>
+    <p><code>ol</code> にクラスを足し、<code>start</code> にも同じ番号を書きます。<code>start</code> は、CSS がないときに表示される番号のためです。</p>
+
+    <!-- nbz:sample steps-custom -->
+    <figure class="nbz nbz-figure">
+      <figcaption class="nbz-figure__caption">
+        <span class="nbz-figure__tag">手順の続き</span>
+        表示を確かめる
+      </figcaption>
+      <ol class="nbz-steps my-steps" role="list" start="5">
+        <li class="nbz-steps__item">
+          <div class="nbz-steps__body">
+            <strong>パソコンで見る</strong>
+            <p class="nbz-steps__note">文字があふれていないか確かめる</p>
+          </div>
+        </li>
+        <li class="nbz-steps__item">
+          <div class="nbz-steps__body">
+            <strong>スマートフォンで見る</strong>
+            <p class="nbz-steps__note">横にスクロールしないか確かめる</p>
+          </div>
+        </li>
+      </ol>
+    </figure>
+    <!-- nbz:end -->
+
+    <div class="site-code">
+      <p class="site-code__bar">HTML</p>
+      <pre tabindex="0"><code data-nbz-html="steps-custom">&lt;figure class="nbz nbz-figure"&gt;
+  &lt;figcaption class="nbz-figure__caption"&gt;
+    &lt;span class="nbz-figure__tag"&gt;手順の続き&lt;/span&gt;
+    表示を確かめる
+  &lt;/figcaption&gt;
+  &lt;ol class="nbz-steps my-steps" role="list" start="5"&gt;
+    &lt;li class="nbz-steps__item"&gt;
+      &lt;div class="nbz-steps__body"&gt;
+        &lt;strong&gt;パソコンで見る&lt;/strong&gt;
+        &lt;p class="nbz-steps__note"&gt;文字があふれていないか確かめる&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/li&gt;
+    &lt;li class="nbz-steps__item"&gt;
+      &lt;div class="nbz-steps__body"&gt;
+        &lt;strong&gt;スマートフォンで見る&lt;/strong&gt;
+        &lt;p class="nbz-steps__note"&gt;横にスクロールしないか確かめる&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/figure&gt;</code></pre>
+    </div>
+
+    <h2 id="use">使いどころと、向かない場面</h2>
+    <h3>使いどころ</h3>
+    <ul>
+      <li>設定や申請など、順番を守る必要がある作業を説明するとき</li>
+      <li>本文で詳しく説明する前に、全体の流れを見せるとき</li>
+    </ul>
+    <h3>向かない場面</h3>
+    <ul>
+      <li>途中で判断が入るとき。<a href="flow.html">切り分けフロー図</a>のほうが合います</li>
+      <li>順番を入れ替えても困らないとき。番号があると、読者は順番に意味があると受け取ります。普通の箇条書きで十分です</li>
+      <li>1つの手順の説明が何行も続くとき。図には見出しだけを置き、詳しい説明は本文に書いてください</li>
+    </ul>
+
+    <p class="site-next">次のページ：<a href="compare.html">比較表</a></p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p>コードは MIT-0（著作権表示なしで使えます）、文章は <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> で公開しています。</p>
+    </div>
+  </footer>
+</body>
+</html>

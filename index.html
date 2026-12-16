@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ネオブルータリズム図解の作り方</title>
+  <meta name="description" content="太い枠線、ぼかしのない影、明るい配色の図解を、素の HTML と CSS で作る方法を解説します。見本のコードはコピーして使えます。">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="site-skip" href="#main">本文へ移動</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__name" href="index.html" aria-current="page">ネオブルータリズム図解の作り方</a>
+      <nav aria-label="サイト内">
+        <a href="#parts">部品の一覧</a>
+        <a href="basics.html">共通の仕組み</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main" id="main">
+    <h1>ネオブルータリズム<wbr>図解の作り方</h1>
+    <p class="site-lead">ネオブルータリズムは、太い枠線、ぼかしのない影、明るい配色を組み合わせるデザインの様式です。このサイトでは、その見た目の図解を素の HTML と CSS で作る方法を解説します。</p>
+
+    <ol class="site-build" role="list">
+      <li>
+        <p class="site-build__box" style="border: 2px solid transparent">ただの箱</p>
+        <p class="site-build__css">ここから始めます</p>
+      </li>
+      <li>
+        <p class="site-build__box" style="border: 2px solid #171717">枠線</p>
+        <p class="site-build__css"><code data-nbz-style>border: 2px solid #171717</code></p>
+      </li>
+      <li>
+        <p class="site-build__box" style="border: 2px solid #171717; border-radius: 16px">角丸</p>
+        <p class="site-build__css"><code data-nbz-style>border-radius: 16px</code></p>
+      </li>
+      <li>
+        <p class="site-build__box" style="border: 2px solid #171717; border-radius: 16px; box-shadow: 5px 5px 0 #171717">影</p>
+        <p class="site-build__css"><code data-nbz-style>box-shadow: 5px 5px 0 #171717</code></p>
+      </li>
+      <li>
+        <p class="site-build__box" style="border: 2px solid #171717; border-radius: 16px; box-shadow: 5px 5px 0 #171717; background: #7dd3fc">色</p>
+        <p class="site-build__css"><code data-nbz-style>background: #7dd3fc</code></p>
+      </li>
+    </ol>
+    <p>基本の見た目は、この4つの指定でできています。あとは箱を並べ、矢印や番号を足すと図解になります。</p>
+
+    <h2 id="parts">部品の一覧</h2>
+    <p>部品ごとに、完成見本、コピーできるコード、仕組みの解説を1ページにまとめています。見本は、CSS を外した HTML だけの表示とも見比べられます。</p>
+    <ul class="site-parts" role="list">
+      <li>
+        <a class="site-parts__name" href="components/flow.html">切り分けフロー図</a>
+        <p class="site-parts__text">質問に「はい」「いいえ」で答えながら、原因を絞り込む図です。</p>
+      </li>
+      <li>
+        <a class="site-parts__name" href="components/steps.html">手順</a>
+        <p class="site-parts__text">決まった順番で進める作業を、番号つきで見せます。</p>
+      </li>
+      <li>
+        <a class="site-parts__name" href="components/compare.html">比較表</a>
+        <p class="site-parts__text">複数の候補を、同じ観点で並べて見せます。</p>
+      </li>
+      <li>
+        <a class="site-parts__name" href="components/note.html">注意書き</a>
+        <p class="site-parts__text">読み飛ばすと困ることを、本文から目立たせます。</p>
+      </li>
+      <li>
+        <a class="site-parts__name" href="components/terms.html">用語カード</a>
+        <p class="site-parts__text">用語とその意味を、組にして見せます。</p>
+      </li>
+    </ul>
+    <p>枠線や影、CSS 変数など、どの部品にも共通する作り方は<a href="basics.html">共通の仕組み</a>で説明しています。</p>
+
+    <h2 id="start">使い始め方</h2>
+    <p>すぐに試すなら、各ページの HTML と CSS をコピーして、自分のページに貼り付けてください。1ページ分のコードだけで、見本と同じ図になります。</p>
+    <p>いくつかの部品を使うなら、CSS をまとめた <a href="assets/nbz-diagram.css">nbz-diagram.css</a> を保存し、ページの <code>head</code> から読み込むほうが簡単です。次の例は、HTML と同じフォルダに置いた場合の書き方です。</p>
+    <div class="site-code">
+      <p class="site-code__bar">HTML</p>
+      <pre tabindex="0"><code data-nbz-example>&lt;link rel="stylesheet" href="nbz-diagram.css"&gt;</code></pre>
+    </div>
+    <p>クラス名はすべて <code>nbz-</code> で始めてあります。すでにある CSS と名前が重なりにくくするためです。</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p>コードは MIT-0（著作権表示なしで使えます）、文章は <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> で公開しています。</p>
+    </div>
+  </footer>
+</body>
+</html>

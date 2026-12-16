@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>用語カード | ネオブルータリズム図解の作り方</title>
+  <meta name="description" content="用語と意味を組にして並べるカードを、説明リストと CSS で作る方法を解説します。">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/nbz-diagram.css">
+  <style>
+    /* @nbz:terms-custom */
+    .my-terms {
+      --nbz-main: #ddd6fe;
+      --nbz-shadow-size: 3px;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    /* @nbz:end */
+  </style>
+  <script src="../assets/site.js" defer></script>
+</head>
+<body>
+  <a class="site-skip" href="#main">本文へ移動</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__name" href="../index.html">ネオブルータリズム図解の作り方</a>
+      <nav aria-label="サイト内">
+        <a href="../index.html#parts">部品の一覧</a>
+        <a href="../basics.html">共通の仕組み</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main" id="main">
+    <h1>用語カード</h1>
+    <p class="site-lead">用語とその意味を、組にして並べるカードです。画面の幅に合わせて、1列と2列が自動で切り替わります。</p>
+
+    <h2 id="sample">完成見本</h2>
+    <p>見本の右上の「CSSを外す」を押すと、HTML だけの表示と見比べられます。JavaScript が有効なときだけ出るボタンです。</p>
+
+    <!-- nbz:sample terms -->
+    <figure class="nbz nbz-figure">
+      <figcaption class="nbz-figure__caption">
+        <span class="nbz-figure__tag">用語</span>
+        このサイトによく出てくるCSSの言葉
+      </figcaption>
+      <dl class="nbz-terms">
+        <div class="nbz-terms__card">
+          <dt class="nbz-terms__name">セレクター <span class="nbz-terms__alias">selector</span></dt>
+          <dd class="nbz-terms__text">CSSの指定を、どの要素に当てるかを決める部分です。</dd>
+        </div>
+        <div class="nbz-terms__card">
+          <dt class="nbz-terms__name">CSS変数 <span class="nbz-terms__alias">custom property</span></dt>
+          <dd class="nbz-terms__text">値に名前を付けて使い回す仕組みです。名前は2つのハイフンで始めます。</dd>
+        </div>
+        <div class="nbz-terms__card">
+          <dt class="nbz-terms__name">擬似要素 <span class="nbz-terms__alias">pseudo-element</span></dt>
+          <dd class="nbz-terms__text">HTMLに書かずに、CSSから足せる飾り用の要素などを指します。</dd>
+        </div>
+        <div class="nbz-terms__card">
+          <dt class="nbz-terms__name">コンテナクエリ <span class="nbz-terms__alias">container query</span></dt>
+          <dd class="nbz-terms__text">外側の要素の大きさに応じて、CSSを変える仕組みです。</dd>
+        </div>
+      </dl>
+    </figure>
+    <!-- nbz:end -->
+
+    <h2 id="code">コピーできる HTML と CSS</h2>
+    <p>用語を増やすときは、<code>nbz-terms__card</code> の付いた <code>div</code> を複製します。原語や読みがいらなければ、<code>nbz-terms__alias</code> の <code>span</code> を消してください。</p>
+    <div class="site-code">
+      <p class="site-code__bar">HTML</p>
+      <pre tabindex="0"><code data-nbz-html="terms">&lt;figure class="nbz nbz-figure"&gt;
+  &lt;figcaption class="nbz-figure__caption"&gt;
+    &lt;span class="nbz-figure__tag"&gt;用語&lt;/span&gt;
+    このサイトによく出てくるCSSの言葉
+  &lt;/figcaption&gt;
+  &lt;dl class="nbz-terms"&gt;
+    &lt;div class="nbz-terms__card"&gt;
+      &lt;dt class="nbz-terms__name"&gt;セレクター &lt;span class="nbz-terms__alias"&gt;selector&lt;/span&gt;&lt;/dt&gt;
+      &lt;dd class="nbz-terms__text"&gt;CSSの指定を、どの要素に当てるかを決める部分です。&lt;/dd&gt;
+    &lt;/div&gt;
+    &lt;div class="nbz-terms__card"&gt;
+      &lt;dt class="nbz-terms__name"&gt;CSS変数 &lt;span class="nbz-terms__alias"&gt;custom property&lt;/span&gt;&lt;/dt&gt;
+      &lt;dd class="nbz-terms__text"&gt;値に名前を付けて使い回す仕組みです。名前は2つのハイフンで始めます。&lt;/dd&gt;
+    &lt;/div&gt;
+    &lt;div class="nbz-terms__card"&gt;
+      &lt;dt class="nbz-terms__name"&gt;擬似要素 &lt;span class="nbz-terms__alias"&gt;pseudo-element&lt;/span&gt;&lt;/dt&gt;
+      &lt;dd class="nbz-terms__text"&gt;HTMLに書かずに、CSSから足せる飾り用の要素などを指します。&lt;/dd&gt;
+    &lt;/div&gt;
+    &lt;div class="nbz-terms__card"&gt;
+      &lt;dt class="nbz-terms__name"&gt;コンテナクエリ &lt;span class="nbz-terms__alias"&gt;container query&lt;/span&gt;&lt;/dt&gt;
+      &lt;dd class="nbz-terms__text"&gt;外側の要素の大きさに応じて、CSSを変える仕組みです。&lt;/dd&gt;
+    &lt;/div&gt;
+  &lt;/dl&gt;
+&lt;/figure&gt;</code></pre>
+    </div>
+    <div class="site-code">
+      <p class="site-code__bar">CSS</p>
+      <pre tabindex="0"><code data-nbz-css="base figure terms">/* 共通：変数と初期化 */
+.nbz {
+  --nbz-ink: #171717;
+  --nbz-paper: #fafafa;
+  --nbz-dot: #d4d4d4;
+  --nbz-card: #ffffff;
+  --nbz-main: #7dd3fc;
+  --nbz-sub: #f9a8d4;
+  --nbz-accent: #fcd34d;
+  --nbz-border-width: 2px;
+  --nbz-radius: 16px;
+  --nbz-shadow-size: 5px;
+  --nbz-border: var(--nbz-border-width) solid var(--nbz-ink);
+  --nbz-shadow: var(--nbz-shadow-size) var(--nbz-shadow-size) 0 var(--nbz-ink);
+
+  box-sizing: border-box;
+  margin: 0;
+  color: var(--nbz-ink);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+.nbz *,
+.nbz *::before,
+.nbz *::after {
+  box-sizing: border-box;
+}
+
+.nbz :where(p, ol, dl, dd) {
+  margin: 0;
+  padding: 0;
+}
+
+/* 外枠 */
+.nbz-figure {
+  container-type: inline-size;
+  padding: 1.25rem;
+  border: var(--nbz-border);
+  border-radius: var(--nbz-radius);
+  background: var(--nbz-paper) radial-gradient(var(--nbz-dot) 1px, transparent 1px) 0 0 / 16px 16px;
+}
+
+.nbz-figure__caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-bottom: 1.25rem;
+  font-size: 1.125em;
+  font-weight: 700;
+}
+
+.nbz-figure__tag {
+  padding: 0.125em 0.75em;
+  border: var(--nbz-border);
+  border-radius: 999px;
+  background: var(--nbz-accent);
+  font-size: 0.75em;
+}
+
+/* 用語カード */
+.nbz-terms {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1.25rem;
+}
+
+.nbz-terms__card {
+  border: var(--nbz-border);
+  border-radius: var(--nbz-radius);
+  background: var(--nbz-card);
+  box-shadow: var(--nbz-shadow);
+}
+
+.nbz-terms__name {
+  --nbz-inner-radius: calc(var(--nbz-radius) - var(--nbz-border-width));
+
+  padding: 0.5rem 1rem;
+  border-bottom: var(--nbz-border);
+  border-radius: var(--nbz-inner-radius) var(--nbz-inner-radius) 0 0;
+  background: var(--nbz-main);
+  font-weight: 700;
+}
+
+.nbz-terms__alias {
+  display: block;
+  font-size: 0.8125em;
+  font-weight: 400;
+}
+
+.nbz-terms__text {
+  padding: 0.75rem 1rem;
+  font-size: 0.9375em;
+}</code></pre>
+    </div>
+    <p>共通の変数も含んでいます。ほかの部品も使うなら、全部品をまとめた <a href="../assets/nbz-diagram.css">nbz-diagram.css</a> を読み込むと、重複せずに済みます。</p>
+
+    <h2 id="how">仕組み</h2>
+
+    <h3>用語と意味は説明リストで組にする</h3>
+    <p><code>dl</code> は、用語（<code>dt</code>）と説明（<code>dd</code>）の組を並べるリストです。<code>dl</code> のすぐ内側には、組をまとめるための <code>div</code> を置けます。この <code>div</code> に枠線と影を付けて、1枚のカードにしています。</p>
+    <p>「CSSを外す」を押すと、説明が字下げされた一覧になります。多くのブラウザーが <code>dd</code> に初めから付けている余白で、どの用語の説明かが見分けられます。</p>
+    <p>用語と原語の間には、半角スペースを1つ入れてあります。CSS があるときは原語が次の行に移るので見えませんが、なければ「セレクターselector」とくっついてしまうためです。</p>
+
+    <h3>列の数は幅から決まる</h3>
+    <p>カードの列数は、画面幅ごとに書き分けていません。「1枚は最低 15rem、入るだけ並べる」という指定から、ブラウザーが決めます。</p>
+    <div class="site-code">
+      <p class="site-code__bar">CSS（抜粋）</p>
+      <pre tabindex="0"><code data-nbz-excerpt>grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));</code></pre>
+    </div>
+    <p><code>min(100%, 15rem)</code> は、図の幅が 15rem より狭いときの備えです。<code>15rem</code> とだけ書くと、それより狭い場所でカードがはみ出します。</p>
+
+    <h3>カードの高さがそろう理由</h3>
+    <p>同じ段のカードは、説明の長さが違っても高さがそろいます。グリッド（縦横のマス目に要素を置く仕組み）では、マス目の高さまで要素を伸ばすのが初期設定だからです。高さを数値で決めていないので、文章が長くなってもはみ出しません。</p>
+
+    <h2 id="custom">色や大きさの変え方</h2>
+    <table class="site-table">
+      <thead>
+        <tr><th scope="col">変数</th><th scope="col">変わるもの</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row"><code>--nbz-main</code></th><td>用語の欄の背景色</td></tr>
+        <tr><th scope="row"><code>--nbz-card</code></th><td>説明の欄の背景色</td></tr>
+        <tr><th scope="row"><code>--nbz-accent</code></th><td>図のラベルの背景色</td></tr>
+        <tr><th scope="row"><code>--nbz-shadow-size</code></th><td>影のずれ幅</td></tr>
+      </tbody>
+    </table>
+    <p>全部品に共通する変数は<a href="../basics.html#variables">共通の仕組み</a>にまとめています。カードの最低幅は、<code>grid-template-columns</code> の <code>15rem</code> で調整します。</p>
+    <p>説明が長いときは、広い画面でも1列にすると読みやすくなります。次は、1列にして色と影も変えた例です。</p>
+    <div class="site-code">
+      <p class="site-code__bar">CSS</p>
+      <pre tabindex="0"><code data-nbz-css="terms-custom">.my-terms {
+  --nbz-main: #ddd6fe;
+  --nbz-shadow-size: 3px;
+  grid-template-columns: minmax(0, 1fr);
+}</code></pre>
+    </div>
+    <p><code>dl</code> にクラスを足します。</p>
+
+    <!-- nbz:sample terms-custom -->
+    <figure class="nbz nbz-figure">
+      <figcaption class="nbz-figure__caption">
+        <span class="nbz-figure__tag">用語</span>
+        間違えやすい2つの余白
+      </figcaption>
+      <dl class="nbz-terms my-terms">
+        <div class="nbz-terms__card">
+          <dt class="nbz-terms__name">padding</dt>
+          <dd class="nbz-terms__text">枠線の内側の余白です。背景色はここにも付きます。文字が枠線に近すぎるときは、この値を増やします。</dd>
+        </div>
+        <div class="nbz-terms__card">
+          <dt class="nbz-terms__name">margin</dt>
+          <dd class="nbz-terms__text">枠線の外側の余白です。背景色は付きません。隣の箱との間隔を空けるときは、この値を増やします。</dd>
+        </div>
+      </dl>
+    </figure>
+    <!-- nbz:end -->
+
+    <div class="site-code">
+      <p class="site-code__bar">HTML</p>
+      <pre tabindex="0"><code data-nbz-html="terms-custom">&lt;figure class="nbz nbz-figure"&gt;
+  &lt;figcaption class="nbz-figure__caption"&gt;
+    &lt;span class="nbz-figure__tag"&gt;用語&lt;/span&gt;
+    間違えやすい2つの余白
+  &lt;/figcaption&gt;
+  &lt;dl class="nbz-terms my-terms"&gt;
+    &lt;div class="nbz-terms__card"&gt;
+      &lt;dt class="nbz-terms__name"&gt;padding&lt;/dt&gt;
+      &lt;dd class="nbz-terms__text"&gt;枠線の内側の余白です。背景色はここにも付きます。文字が枠線に近すぎるときは、この値を増やします。&lt;/dd&gt;
+    &lt;/div&gt;
+    &lt;div class="nbz-terms__card"&gt;
+      &lt;dt class="nbz-terms__name"&gt;margin&lt;/dt&gt;
+      &lt;dd class="nbz-terms__text"&gt;枠線の外側の余白です。背景色は付きません。隣の箱との間隔を空けるときは、この値を増やします。&lt;/dd&gt;
+    &lt;/div&gt;
+  &lt;/dl&gt;
+&lt;/figure&gt;</code></pre>
+    </div>
+
+    <h2 id="use">使いどころと、向かない場面</h2>
+    <h3>使いどころ</h3>
+    <ul>
+      <li>記事の初めに、前提になる言葉を数個だけ確認するとき</li>
+      <li>似た言葉の違いを、並べて見せるとき</li>
+    </ul>
+    <h3>向かない場面</h3>
+    <ul>
+      <li>用語が1つだけのとき。本文の中で短く説明するほうが、読む流れが途切れません</li>
+      <li>数十個の用語集を作るとき。枠線と影が続くと探しにくくなります。飾りのない一覧にしてください</li>
+      <li>用語を複数の観点で比べるとき。<a href="compare.html">比較表</a>のほうが合います</li>
+    </ul>
+
+    <p class="site-next">次のページ：<a href="../basics.html">共通の仕組み</a></p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p>コードは MIT-0（著作権表示なしで使えます）、文章は <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> で公開しています。</p>
+    </div>
+  </footer>
+</body>
+</html>

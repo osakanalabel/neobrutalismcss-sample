@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>共通の仕組み | ネオブルータリズム図解の作り方</title>
+  <meta name="description" content="枠線、影、角丸、ドット柄、配色、CSS 変数など、すべての図解部品に共通する作り方を解説します。">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="site-skip" href="#main">本文へ移動</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__name" href="index.html">ネオブルータリズム図解の作り方</a>
+      <nav aria-label="サイト内">
+        <a href="index.html#parts">部品の一覧</a>
+        <a href="basics.html" aria-current="page">共通の仕組み</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main" id="main">
+    <h1>共通の仕組み</h1>
+    <p class="site-lead">どの部品にも共通する、見た目の作り方と CSS の書き方をまとめます。自分で新しい部品を作るときの手がかりにもなります。</p>
+
+    <h2 id="border">枠線</h2>
+    <p>枠線は、すべての箱で同じ太さ、同じ色にそろえます。背景の色が違っても、同じ図の部品だとわかるためです。</p>
+    <ul class="site-build" role="list">
+      <li>
+        <p class="site-build__box" style="border: 1px solid #171717; background: #7dd3fc">1px</p>
+        <p class="site-build__css"><code data-nbz-style>border: 1px solid #171717</code></p>
+      </li>
+      <li>
+        <p class="site-build__box" style="border: 2px solid #171717; background: #7dd3fc">2px</p>
+        <p class="site-build__css"><code data-nbz-style>border: 2px solid #171717</code></p>
+      </li>
+      <li>
+        <p class="site-build__box" style="border: 4px solid #171717; background: #7dd3fc">4px</p>
+        <p class="site-build__css"><code data-nbz-style>border: 4px solid #171717</code></p>
+      </li>
+    </ul>
+    <p>このサイトの部品は 2px です。太くするほど力強くなりますが、小さな箱が多い図では線ばかりが目立ちます。</p>
+
+    <h2 id="shadow">ぼかしのない影</h2>
+    <p>影は <code>box-shadow</code> で付けます。値は、右へのずれ、下へのずれ、ぼかし、色の順です。</p>
+    <ul class="site-build" role="list">
+      <li>
+        <p class="site-build__box" style="border: 2px solid #171717; box-shadow: 5px 5px 0 #171717">ぼかし 0</p>
+        <p class="site-build__css"><code data-nbz-style>box-shadow: 5px 5px 0 #171717</code></p>
+      </li>
+      <li>
+        <p class="site-build__box" style="border: 2px solid #171717; box-shadow: 5px 5px 12px #171717">ぼかし 12px</p>
+        <p class="site-build__css"><code data-nbz-style>box-shadow: 5px 5px 12px #171717</code></p>
+      </li>
+      <li>
+        <p class="site-build__box" style="border: 2px solid #171717; box-shadow: 0 0 0 5px #171717">ずれなし</p>
+        <p class="site-build__css"><code data-nbz-style>box-shadow: 0 0 0 5px #171717</code></p>
+      </li>
+    </ul>
+    <p>ぼかしを 0 にすると、影が平らな紙のように見えます。ぼかすと、箱が宙に浮いた見え方に変わります。3つ目は右下へずらさず、4番目の数値（広がり）で四方に広げた例です。影というより太い枠線に見えます。</p>
+    <p>影は要素の大きさに含まれません。画面や外枠の端にぴったり寄せると、影だけがはみ出したり切れたりします。右と下には、影のずれ幅より広い余白を取ってください。</p>
+
+    <h2 id="radius">角丸</h2>
+    <ul class="site-build" role="list">
+      <li>
+        <p class="site-build__box" style="border: 2px solid #171717; border-radius: 0; box-shadow: 5px 5px 0 #171717">0</p>
+        <p class="site-build__css"><code data-nbz-style>border-radius: 0</code></p>
+      </li>
+      <li>
+        <p class="site-build__box" style="border: 2px solid #171717; border-radius: 16px; box-shadow: 5px 5px 0 #171717">16px</p>
+        <p class="site-build__css"><code data-nbz-style>border-radius: 16px</code></p>
+      </li>
+      <li>
+        <p class="site-build__box" style="border: 2px solid #171717; border-radius: 999px; box-shadow: 5px 5px 0 #171717">999px</p>
+        <p class="site-build__css"><code data-nbz-style>border-radius: 999px</code></p>
+      </li>
+    </ul>
+    <p>影は、箱の角丸に合わせて同じ形になります。<code>999px</code> のような大きな値を指定すると、短い辺が半円になります。部品では「はい」「注意」などの小さなラベルに使っています。</p>
+
+    <h2 id="dots">ドット柄の背景</h2>
+    <p>外枠の薄いドット柄は、画像を使わずに CSS のグラデーションで描いています。</p>
+    <ul class="site-build" role="list">
+      <li>
+        <p class="site-build__box" style="border: 2px solid #171717; background: #fafafa radial-gradient(#d4d4d4 1px, transparent 1px) 0 0 / 16px 16px">ドット柄</p>
+        <p class="site-build__css"><code data-nbz-style>background: #fafafa radial-gradient(#d4d4d4 1px, transparent 1px) 0 0 / 16px 16px</code></p>
+      </li>
+    </ul>
+    <p><code>radial-gradient()</code> は、中心から外へ色を変える指定です。中心から 1px までを灰色、その外を透明にすると、小さな点になります。この点を 16px 四方のマスに1つ置き、縦横に繰り返しています。</p>
+
+    <h2 id="color">配色と文字の読みやすさ</h2>
+    <p>明るい3色の上には、濃い文字を置きます。文字と背景の明るさの差は、コントラスト比という数値で表せます。このサイトでは 4.5:1 以上を基準にしています。</p>
+    <table class="site-table">
+      <thead>
+        <tr><th scope="col">背景色</th><th scope="col">濃い文字 <code>#171717</code></th><th scope="col">白い文字</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">水色 <code>#7dd3fc</code></th><td>10.75:1</td><td>1.67:1（不足）</td></tr>
+        <tr><th scope="row">ピンク <code>#f9a8d4</code></th><td>9.89:1</td><td>1.81:1（不足）</td></tr>
+        <tr><th scope="row">黄 <code>#fcd34d</code></th><td>12.43:1</td><td>1.44:1（不足）</td></tr>
+      </tbody>
+    </table>
+    <p>3色どうしの明るさの差は、いちばん大きい組み合わせでも 1.26:1 です。色の違いを見分けにくい人には、ほぼ同じ色に見えることがあります。そのため、どの部品も「はい」「注意」「○」などの文字で意味を伝えています。</p>
+
+    <h2 id="variables">CSS 変数</h2>
+    <p>CSS 変数は、値に名前を付けて使い回す仕組みです。<code>--</code> で始まる名前で決め、<code>var()</code> で読み出します。すべての部品に共通する変数は、<code>.nbz</code> にまとめてあります。</p>
+    <div class="site-code">
+      <p class="site-code__bar">CSS（抜粋）</p>
+      <pre tabindex="0"><code data-nbz-excerpt>--nbz-ink: #171717;
+--nbz-paper: #fafafa;
+--nbz-dot: #d4d4d4;
+--nbz-card: #ffffff;
+--nbz-main: #7dd3fc;
+--nbz-sub: #f9a8d4;
+--nbz-accent: #fcd34d;
+--nbz-border-width: 2px;
+--nbz-radius: 16px;
+--nbz-shadow-size: 5px;
+--nbz-border: var(--nbz-border-width) solid var(--nbz-ink);
+--nbz-shadow: var(--nbz-shadow-size) var(--nbz-shadow-size) 0 var(--nbz-ink);</code></pre>
+    </div>
+    <p>色の名前を <code>blue</code> ではなく <code>main</code> としているのは、後から緑に変えても名前と食い違わないようにするためです。</p>
+
+    <h3><code>:root</code> に書かない理由</h3>
+    <p>変数は、ページ全体を表す <code>:root</code> に書く例をよく見かけます。しかし、この部品で同じようにすると、1つの図だけ色を変えたいときに困ります。</p>
+    <p><code>--nbz-border</code> は、<code>--nbz-ink</code> などを組み合わせた変数です。組み合わせの計算は、変数を書いた要素の上で行われます。<code>:root</code> に書くと、そこで計算が終わり、結果だけが図へ渡ります。図の側で <code>--nbz-ink</code> を変えても、枠線の色は変わりません。<code>.nbz</code> に書けば図ごとに計算されるので、上書きした値が枠線にも影にも反映されます。</p>
+
+    <h2 id="names">ほかの CSS とぶつからないための工夫</h2>
+    <h3>名前の付け方</h3>
+    <p>クラスと変数の名前は、すべて <code>nbz</code> で始めています。その後ろは、<code>nbz-steps</code> が部品、<code>nbz-steps__note</code> が部品の中の要素、<code>nbz-note--caution</code> が種類の違いです。名前を見れば、どの部品の指定かがわかります。</p>
+
+    <h3>要素の余白をリセットする</h3>
+    <p>段落やリストには、ブラウザーが初めから余白を付けています。部品の中だけ、この余白を消しています。</p>
+    <div class="site-code">
+      <p class="site-code__bar">CSS（抜粋）</p>
+      <pre tabindex="0"><code data-nbz-excerpt>.nbz :where(p, ol, dl, dd) {
+  margin: 0;
+  padding: 0;
+}</code></pre>
+    </div>
+    <p><code>:where()</code> の中に書いた条件は、詳細度（どの指定を優先するかを決める点数）に数えられません。そのため、後に書いた部品ごとのクラスで、余白を無理なく上書きできます。</p>
+    <p>それでも、貼り付け先のページに <code>.article p</code> のような指定があると、そちらが優先されることがあります。見た目が崩れたら、<a href="components/flow.html">切り分けフロー図の見本</a>の手順で、どの指定が勝っているかを調べてください。</p>
+
+    <p class="site-next"><a href="index.html#parts">部品の一覧へ戻る</a></p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p>コードは MIT-0（著作権表示なしで使えます）、文章は <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> で公開しています。</p>
+    </div>
+  </footer>
+</body>
+</html>

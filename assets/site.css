@@ -1,0 +1,313 @@
+/* サイト本体の見た目。図解部品のCSSは nbz-diagram.css にあります。 */
+:root {
+  --site-ink: #171717;
+  --site-paper: #ffffff;
+  --site-line: #d4d4d4;
+  --site-soft: #f5f5f5;
+  --site-yellow: #fcd34d;
+  --site-width: 46rem;
+  --site-mono: Consolas, Menlo, "BIZ UDGothic", monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--site-paper);
+  color: var(--site-ink);
+  font-family: "Hiragino Sans", "BIZ UDPGothic", "Yu Gothic UI", Meiryo, sans-serif;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  background: var(--site-yellow);
+}
+
+:focus-visible {
+  outline: 3px solid var(--site-ink);
+  outline-offset: 3px;
+}
+
+code {
+  font-family: var(--site-mono);
+  font-size: 0.9375em;
+}
+
+.site-skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 1;
+  padding: 0.5rem 1rem;
+  background: var(--site-yellow);
+}
+
+.site-skip:focus {
+  top: 1rem;
+}
+
+/* ヘッダーとフッター */
+.site-header {
+  border-bottom: 2px solid var(--site-ink);
+}
+
+.site-header__inner,
+.site-main,
+.site-footer__inner {
+  width: min(100% - 2.5rem, var(--site-width));
+  margin-inline: auto;
+}
+
+.site-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1.5rem;
+  padding-block: 0.75rem;
+}
+
+.site-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+}
+
+.site-header__name {
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-footer {
+  margin-top: 5rem;
+  border-top: 2px solid var(--site-ink);
+  font-size: 0.875rem;
+}
+
+.site-footer__inner {
+  padding-block: 1.5rem 2.5rem;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+/* 本文。部品の中に影響しないよう、直下の要素だけを指定する */
+.site-main {
+  padding-top: 3rem;
+}
+
+.site-main h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.75rem, 1.3rem + 2vw, 2.5rem);
+  line-height: 1.35;
+  text-wrap: balance;
+  word-break: keep-all; /* 改行してよい位置は、HTML の wbr で示す */
+}
+
+.site-main h2 {
+  margin: 4rem 0 1rem;
+  padding-top: 1rem;
+  border-top: 2px solid var(--site-ink);
+  font-size: 1.5rem;
+  line-height: 1.5;
+}
+
+.site-main h3 {
+  margin: 2.5rem 0 0.5rem;
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+.site-main > p,
+.site-main > ul,
+.site-main > ol {
+  margin: 0 0 1.25rem;
+}
+
+.site-main > ul,
+.site-main > ol {
+  padding-left: 1.5rem;
+}
+
+.site-main > ul > li + li,
+.site-main > ol > li + li {
+  margin-top: 0.375rem;
+}
+
+.site-main > .site-lead {
+  margin-bottom: 2rem;
+  font-size: 1.125rem;
+}
+
+.site-main > .nbz {
+  margin-block: 1.5rem;
+}
+
+.site-table {
+  width: 100%;
+  margin-block: 1.5rem;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.site-table th,
+.site-table td {
+  padding: 0.625rem 0.5rem;
+  border-bottom: 1px solid var(--site-line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.site-table thead th {
+  border-bottom: 2px solid var(--site-ink);
+}
+
+.site-table tbody th {
+  width: 45%;
+  font-weight: 400;
+}
+
+/* 見本の上に出る、CSS を外すボタンの行（site.js が作る） */
+.site-sample-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 1.5rem 0 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.site-sample-bar p {
+  margin: 0;
+}
+
+.site-main > .site-sample-bar + .nbz {
+  margin-top: 0;
+}
+
+/* 掲載コード */
+.site-code {
+  position: relative;
+  margin-block: 1rem 1.5rem;
+}
+
+.site-code pre {
+  max-height: 32rem;
+  margin: 0;
+  padding: 1rem;
+  overflow: auto;
+  border: 2px solid var(--site-ink);
+  background: var(--site-soft);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  overflow-wrap: normal;
+  tab-size: 2;
+}
+
+.site-code code {
+  font-size: 1em;
+}
+
+.site-code__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 2.75rem;
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.site-button {
+  flex: none;
+  padding: 0.25rem 0.875rem;
+  border: 2px solid var(--site-ink);
+  border-radius: 999px;
+  background: var(--site-yellow);
+  color: var(--site-ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.site-button:hover {
+  background: var(--site-ink);
+  color: var(--site-paper);
+}
+
+/* 箱を並べて、指定ごとの違いを見せる */
+.site-main > .site-build {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+  gap: 1.5rem 1.25rem;
+  margin: 2.5rem 0 1.5rem;
+  padding: 0 5px 0 0;
+  list-style: none;
+}
+
+.site-main > .site-build > li + li {
+  margin: 0;
+}
+
+.site-build__box {
+  display: grid;
+  place-items: center;
+  min-height: 6rem;
+  margin: 0 0 0.75rem;
+  background: var(--site-soft);
+  font-weight: 700;
+}
+
+.site-build__css {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+/* トップページ：部品の一覧 */
+.site-main > .site-parts {
+  margin: 1.5rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-parts li {
+  padding: 0.875rem 0;
+  border-bottom: 1px solid var(--site-line);
+}
+
+.site-main > .site-parts > li + li {
+  margin: 0;
+}
+
+.site-parts__name {
+  font-weight: 700;
+}
+
+.site-parts__text {
+  margin: 0;
+}
+
+/* 次のページへの案内 */
+.site-main > .site-next {
+  margin: 4rem 0 0;
+  font-weight: 700;
+}

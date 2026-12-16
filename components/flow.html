@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>切り分けフロー図 | ネオブルータリズム図解の作り方</title>
+  <meta name="description" content="「はい」「いいえ」で原因を絞り込むフロー図を、番号つきリストと CSS だけで作る方法を解説します。">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/nbz-diagram.css">
+  <style>
+    /* @nbz:flow-custom */
+    .my-figure {
+      --nbz-main: #a7f3d0;
+      --nbz-sub: #fed7aa;
+      --nbz-accent: #ddd6fe;
+      --nbz-radius: 4px;
+      --nbz-shadow-size: 8px;
+    }
+    /* @nbz:end */
+  </style>
+  <script src="../assets/site.js" defer></script>
+</head>
+<body>
+  <a class="site-skip" href="#main">本文へ移動</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__name" href="../index.html">ネオブルータリズム図解の作り方</a>
+      <nav aria-label="サイト内">
+        <a href="../index.html#parts">部品の一覧</a>
+        <a href="../basics.html">共通の仕組み</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main" id="main">
+    <h1>切り分けフロー図</h1>
+    <p class="site-lead">質問に「はい」「いいえ」で答えながら、原因を1つずつ絞り込む図です。HTML の番号つきリストと CSS だけで作り、図の表示には画像も JavaScript も使いません。</p>
+
+    <h2 id="sample">完成見本</h2>
+    <p>「はい」なら下の質問へ、「いいえ」なら対処へ進みます。画面の幅を狭めると、対処が質問の右から下へ移ります。</p>
+    <p>見本の右上の「CSSを外す」を押すと、HTML だけの表示と見比べられます。JavaScript が有効なときだけ出るボタンです。</p>
+
+    <!-- nbz:sample flow -->
+    <figure class="nbz nbz-figure">
+      <figcaption class="nbz-figure__caption">
+        <span class="nbz-figure__tag">切り分け</span>
+        CSSが反映されないとき
+      </figcaption>
+      <ol class="nbz-flow" role="list">
+        <li class="nbz-flow__step">
+          <div class="nbz-flow__question">
+            <strong>CSSファイルは届いている？</strong>
+            <p class="nbz-flow__note">開発者ツールの「ネットワーク」で確かめる</p>
+          </div>
+          <p class="nbz-flow__arrow nbz-flow__arrow--no"><span class="nbz-flow__label">いいえ</span></p>
+          <div class="nbz-flow__action">
+            <strong>パスを直す</strong>
+            <p class="nbz-flow__note">linkタグのhrefと、ファイルの場所を見比べる</p>
+          </div>
+          <p class="nbz-flow__arrow nbz-flow__arrow--yes"><span class="nbz-flow__label">はい</span></p>
+        </li>
+        <li class="nbz-flow__step">
+          <div class="nbz-flow__question">
+            <strong>要素に指定が当たっている？</strong>
+            <p class="nbz-flow__note">要素を選び、「スタイル」に出るか確かめる</p>
+          </div>
+          <p class="nbz-flow__arrow nbz-flow__arrow--no"><span class="nbz-flow__label">いいえ</span></p>
+          <div class="nbz-flow__action">
+            <strong>セレクターを直す</strong>
+            <p class="nbz-flow__note">クラス名のつづりと、先頭のドットを見直す</p>
+          </div>
+          <p class="nbz-flow__arrow nbz-flow__arrow--yes"><span class="nbz-flow__label">はい</span></p>
+        </li>
+        <li class="nbz-flow__step">
+          <div class="nbz-flow__question">
+            <strong>打ち消し線は付いていない？</strong>
+            <p class="nbz-flow__note">付いていれば、その指定は使われていない</p>
+          </div>
+          <p class="nbz-flow__arrow nbz-flow__arrow--no"><span class="nbz-flow__label">いいえ</span></p>
+          <div class="nbz-flow__action">
+            <strong>負けた理由を調べる</strong>
+            <p class="nbz-flow__note">別の指定が優先されたか、書き方が誤っている</p>
+          </div>
+          <p class="nbz-flow__arrow nbz-flow__arrow--yes"><span class="nbz-flow__label">はい</span></p>
+        </li>
+        <li class="nbz-flow__goal">
+          <strong>指定は効いています</strong>
+          <p class="nbz-flow__note">値が意図どおりか見直す。背景と同じ色なら、効いていても見えない</p>
+        </li>
+      </ol>
+    </figure>
+    <!-- nbz:end -->
+
+    <h2 id="code">コピーできる HTML と CSS</h2>
+    <p>HTML は図を置きたい場所に、CSS は自分の CSS ファイルに貼り付けてください。文字の種類は、貼り付け先のページの設定を引き継ぎます。</p>
+
+    <div class="site-code">
+      <p class="site-code__bar">HTML</p>
+      <pre tabindex="0"><code data-nbz-html="flow">&lt;figure class="nbz nbz-figure"&gt;
+  &lt;figcaption class="nbz-figure__caption"&gt;
+    &lt;span class="nbz-figure__tag"&gt;切り分け&lt;/span&gt;
+    CSSが反映されないとき
+  &lt;/figcaption&gt;
+  &lt;ol class="nbz-flow" role="list"&gt;
+    &lt;li class="nbz-flow__step"&gt;
+      &lt;div class="nbz-flow__question"&gt;
+        &lt;strong&gt;CSSファイルは届いている？&lt;/strong&gt;
+        &lt;p class="nbz-flow__note"&gt;開発者ツールの「ネットワーク」で確かめる&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;p class="nbz-flow__arrow nbz-flow__arrow--no"&gt;&lt;span class="nbz-flow__label"&gt;いいえ&lt;/span&gt;&lt;/p&gt;
+      &lt;div class="nbz-flow__action"&gt;
+        &lt;strong&gt;パスを直す&lt;/strong&gt;
+        &lt;p class="nbz-flow__note"&gt;linkタグのhrefと、ファイルの場所を見比べる&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;p class="nbz-flow__arrow nbz-flow__arrow--yes"&gt;&lt;span class="nbz-flow__label"&gt;はい&lt;/span&gt;&lt;/p&gt;
+    &lt;/li&gt;
+    &lt;li class="nbz-flow__step"&gt;
+      &lt;div class="nbz-flow__question"&gt;
+        &lt;strong&gt;要素に指定が当たっている？&lt;/strong&gt;
+        &lt;p class="nbz-flow__note"&gt;要素を選び、「スタイル」に出るか確かめる&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;p class="nbz-flow__arrow nbz-flow__arrow--no"&gt;&lt;span class="nbz-flow__label"&gt;いいえ&lt;/span&gt;&lt;/p&gt;
+      &lt;div class="nbz-flow__action"&gt;
+        &lt;strong&gt;セレクターを直す&lt;/strong&gt;
+        &lt;p class="nbz-flow__note"&gt;クラス名のつづりと、先頭のドットを見直す&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;p class="nbz-flow__arrow nbz-flow__arrow--yes"&gt;&lt;span class="nbz-flow__label"&gt;はい&lt;/span&gt;&lt;/p&gt;
+    &lt;/li&gt;
+    &lt;li class="nbz-flow__step"&gt;
+      &lt;div class="nbz-flow__question"&gt;
+        &lt;strong&gt;打ち消し線は付いていない？&lt;/strong&gt;
+        &lt;p class="nbz-flow__note"&gt;付いていれば、その指定は使われていない&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;p class="nbz-flow__arrow nbz-flow__arrow--no"&gt;&lt;span class="nbz-flow__label"&gt;いいえ&lt;/span&gt;&lt;/p&gt;
+      &lt;div class="nbz-flow__action"&gt;
+        &lt;strong&gt;負けた理由を調べる&lt;/strong&gt;
+        &lt;p class="nbz-flow__note"&gt;別の指定が優先されたか、書き方が誤っている&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;p class="nbz-flow__arrow nbz-flow__arrow--yes"&gt;&lt;span class="nbz-flow__label"&gt;はい&lt;/span&gt;&lt;/p&gt;
+    &lt;/li&gt;
+    &lt;li class="nbz-flow__goal"&gt;
+      &lt;strong&gt;指定は効いています&lt;/strong&gt;
+      &lt;p class="nbz-flow__note"&gt;値が意図どおりか見直す。背景と同じ色なら、効いていても見えない&lt;/p&gt;
+    &lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/figure&gt;</code></pre>
+    </div>
+    <p>質問を増やすときは、<code>nbz-flow__step</code> の付いた <code>li</code> を丸ごと複製します。番号は自動で振り直されます。</p>
+
+    <div class="site-code">
+      <p class="site-code__bar">CSS</p>
+      <pre tabindex="0"><code data-nbz-css="base figure flow">/* 共通：変数と初期化 */
+.nbz {
+  --nbz-ink: #171717;
+  --nbz-paper: #fafafa;
+  --nbz-dot: #d4d4d4;
+  --nbz-card: #ffffff;
+  --nbz-main: #7dd3fc;
+  --nbz-sub: #f9a8d4;
+  --nbz-accent: #fcd34d;
+  --nbz-border-width: 2px;
+  --nbz-radius: 16px;
+  --nbz-shadow-size: 5px;
+  --nbz-border: var(--nbz-border-width) solid var(--nbz-ink);
+  --nbz-shadow: var(--nbz-shadow-size) var(--nbz-shadow-size) 0 var(--nbz-ink);
+
+  box-sizing: border-box;
+  margin: 0;
+  color: var(--nbz-ink);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+.nbz *,
+.nbz *::before,
+.nbz *::after {
+  box-sizing: border-box;
+}
+
+.nbz :where(p, ol, dl, dd) {
+  margin: 0;
+  padding: 0;
+}
+
+/* 外枠 */
+.nbz-figure {
+  container-type: inline-size;
+  padding: 1.25rem;
+  border: var(--nbz-border);
+  border-radius: var(--nbz-radius);
+  background: var(--nbz-paper) radial-gradient(var(--nbz-dot) 1px, transparent 1px) 0 0 / 16px 16px;
+}
+
+.nbz-figure__caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-bottom: 1.25rem;
+  font-size: 1.125em;
+  font-weight: 700;
+}
+
+.nbz-figure__tag {
+  padding: 0.125em 0.75em;
+  border: var(--nbz-border);
+  border-radius: 999px;
+  background: var(--nbz-accent);
+  font-size: 0.75em;
+}
+
+/* 切り分けフロー図 */
+.nbz-flow {
+  counter-reset: nbz-flow;
+  list-style: none;
+}
+
+.nbz-flow__step {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  grid-template-areas:
+    "question question"
+    "yes      no"
+    "yes      action";
+}
+
+.nbz-flow__question,
+.nbz-flow__action,
+.nbz-flow__goal {
+  padding: 0.75rem 1rem;
+  border: var(--nbz-border);
+  border-radius: var(--nbz-radius);
+  box-shadow: var(--nbz-shadow);
+}
+
+.nbz-flow__question {
+  counter-increment: nbz-flow;
+  grid-area: question;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: center;
+  column-gap: 0.75rem;
+  background: var(--nbz-main);
+}
+
+.nbz-flow__question::before {
+  content: counter(nbz-flow);
+  grid-row: 1 / span 2;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: var(--nbz-border);
+  border-radius: 50%;
+  background: var(--nbz-card);
+  font-weight: 700;
+}
+
+.nbz-flow__action {
+  grid-area: action;
+  align-content: center;
+  margin-bottom: 1.5rem;
+  background: var(--nbz-sub);
+}
+
+.nbz-flow__goal {
+  background: var(--nbz-accent);
+}
+
+.nbz-flow strong {
+  display: block;
+  font-weight: 700;
+}
+
+.nbz-flow__note {
+  font-size: 0.875em;
+}
+
+/* 矢印：線、ラベル、矢じりの順に並ぶ */
+.nbz-flow__arrow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 0.875em;
+  font-weight: 700;
+}
+
+.nbz-flow__arrow::before {
+  content: "";
+  flex: none;
+  width: var(--nbz-border-width);
+  height: 1rem;
+  background: var(--nbz-ink);
+}
+
+.nbz-flow__arrow::after {
+  --nbz-line-start: calc(50% - var(--nbz-border-width) / 2);
+  --nbz-line-end: calc(50% + var(--nbz-border-width) / 2);
+
+  content: "";
+  flex: 1 0 1.25rem;
+  width: 14px;
+  background: var(--nbz-ink);
+  clip-path: polygon(
+    var(--nbz-line-start) 0,
+    var(--nbz-line-end) 0,
+    var(--nbz-line-end) calc(100% - 10px),
+    100% calc(100% - 10px),
+    50% 100%,
+    0 calc(100% - 10px),
+    var(--nbz-line-start) calc(100% - 10px)
+  );
+}
+
+.nbz-flow__label {
+  padding: 0 0.625em;
+  border: var(--nbz-border);
+  border-radius: 999px;
+  background: var(--nbz-card);
+  white-space: nowrap;
+}
+
+.nbz-flow__arrow--yes {
+  grid-area: yes;
+}
+
+.nbz-flow__arrow--no {
+  grid-area: no;
+}
+
+/* 図の内側が560px以上なら、対処を質問の右に置く */
+@container (min-width: 560px) {
+  .nbz-flow__step {
+    grid-template-columns: minmax(0, 1.15fr) 7rem minmax(0, 1fr);
+    grid-template-areas:
+      "question no action"
+      "yes      .  .";
+  }
+
+  .nbz-flow__action {
+    margin-bottom: 0;
+  }
+
+  .nbz-flow__arrow--no {
+    flex-direction: row;
+  }
+
+  .nbz-flow__arrow--no::before {
+    width: 1.25rem;
+    height: var(--nbz-border-width);
+  }
+
+  .nbz-flow__arrow--no::after {
+    width: auto;
+    height: 14px;
+    clip-path: polygon(
+      0 var(--nbz-line-start),
+      calc(100% - 10px) var(--nbz-line-start),
+      calc(100% - 10px) 0,
+      100% 50%,
+      calc(100% - 10px) 100%,
+      calc(100% - 10px) var(--nbz-line-end),
+      0 var(--nbz-line-end)
+    );
+  }
+}</code></pre>
+    </div>
+    <p>共通の変数と外枠も含んでいます。ほかの部品も使うなら、全部品をまとめた <a href="../assets/nbz-diagram.css">nbz-diagram.css</a> を読み込むと、重複せずに済みます。</p>
+
+    <h2 id="how">仕組み</h2>
+
+    <h3>骨組みは番号つきリスト</h3>
+    <p>質問には順番があるので、番号つきリストの <code>ol</code> を使っています。1つの <code>li</code> に、質問、「いいえ」、対処、「はい」をこの順で入れます。見本で「CSSを外す」を押すと、箱も矢印も消えますが、上から読めば意味が通ります。図を見られない人にも、この順番で伝わります。</p>
+    <p><code>role="list"</code> は、Safari の読み上げ機能への備えです。<code>list-style: none</code> で番号を消すと、リストとして読み上げられないことがあるため、リストであることを明示しています。</p>
+
+    <h3>枠線と、ぼかしのない影</h3>
+    <p>質問、対処、最後の箱は、同じ指定を共有しています。</p>
+    <div class="site-code">
+      <p class="site-code__bar">CSS（抜粋）</p>
+      <pre tabindex="0"><code data-nbz-excerpt>.nbz-flow__question,
+.nbz-flow__action,
+.nbz-flow__goal {
+  padding: 0.75rem 1rem;
+  border: var(--nbz-border);
+  border-radius: var(--nbz-radius);
+  box-shadow: var(--nbz-shadow);
+}</code></pre>
+    </div>
+    <p><code>var()</code> は、CSS 変数（値に名前を付けて使い回す仕組み）を読み出す書き方です。影の中身は <code>5px 5px 0 #171717</code> で、右へのずれ、下へのずれ、ぼかし、色の順に並びます。3つ目を 0 にすると影の縁がくっきり残り、紙を重ねたように見えます。詳しくは<a href="../basics.html#shadow">共通の仕組み</a>で説明しています。</p>
+
+    <h3>配置は文字で描いた表のように決める</h3>
+    <p>並べ方には CSS グリッド（縦横のマス目に要素を置く仕組み）を使います。<code>grid-template-areas</code> は、マス目に名前を付けて配置を決める指定です。狭い幅では次のようになります。</p>
+    <div class="site-code">
+      <p class="site-code__bar">CSS（抜粋）</p>
+      <pre tabindex="0"><code data-nbz-excerpt>grid-template-areas:
+  "question question"
+  "yes      no"
+  "yes      action";</code></pre>
+    </div>
+    <p>質問が上段の幅いっぱいに広がり、その下が左右に分かれます。左の <code>yes</code> は2段分の高さがあるので、「はい」の矢印が対処の横を通って次の質問まで届きます。縦に並べても本筋を追えるのは、この線があるためです。</p>
+
+    <h3>画面ではなく、図の幅で切り替える</h3>
+    <p>横並びへの切り替えには、コンテナクエリ（外側の要素の大きさに応じて CSS を変える仕組み）を使っています。</p>
+    <div class="site-code">
+      <p class="site-code__bar">CSS（抜粋）</p>
+      <pre tabindex="0"><code data-nbz-excerpt>@container (min-width: 560px) {
+  .nbz-flow__step {
+    grid-template-columns: minmax(0, 1.15fr) 7rem minmax(0, 1fr);
+    grid-template-areas:
+      "question no action"
+      "yes      .  .";
+  }</code></pre>
+    </div>
+    <p>基準にする要素は、外枠に書いた <code>container-type: inline-size</code> で決まります。画面が広くても、狭い列に置いた図は縦並びになります。コンテナクエリに対応していない古いブラウザーでも、縦並びのまま読めます。</p>
+
+    <h3>矢印は切り抜いた四角形</h3>
+    <p>矢印の要素は、前半の線、「はい」「いいえ」のラベル、後半の線と矢じりの3つでできています。線は <code>::before</code> と <code>::after</code>（HTML に書かずに CSS から足せる飾り用の要素）で描きます。</p>
+    <p>後半は、黒く塗った四角形を <code>clip-path: polygon()</code> で矢印の形に切り抜いたものです。<code>flex: 1 0 1.25rem</code> を付けてあるので、最低でも 1.25rem の長さがあり、余白があればその分だけ伸びます。</p>
+
+    <h3>番号は自動で数える</h3>
+    <p>「CSSを外す」で現れる <code>1.</code> や <code>2.</code> は、<code>ol</code> がもともと持っている番号です。見本ではこれを <code>list-style: none</code> で消し、丸で囲んだ番号を描き直しています。</p>
+    <p>質問の箱が出てくるたびに <code>counter-increment</code> で1を足し、<code>content: counter(nbz-flow)</code> で表示しています。質問を足したり入れ替えたりしても、番号を書き直す必要はありません。最後の箱は質問ではないので、数えていません。</p>
+
+    <h2 id="custom">色や大きさの変え方</h2>
+    <p>色、枠線、影、角丸は、<code>.nbz</code> の変数を書き換えると図全体に反映されます。</p>
+    <table class="site-table">
+      <thead>
+        <tr><th scope="col">変数</th><th scope="col">変わるもの</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row"><code>--nbz-main</code></th><td>質問の背景色</td></tr>
+        <tr><th scope="row"><code>--nbz-sub</code></th><td>対処の背景色</td></tr>
+        <tr><th scope="row"><code>--nbz-accent</code></th><td>最後の箱と、図のラベルの背景色</td></tr>
+        <tr><th scope="row"><code>--nbz-ink</code></th><td>文字、枠線、影、矢印の色</td></tr>
+        <tr><th scope="row"><code>--nbz-border-width</code></th><td>枠線と矢印の線の太さ</td></tr>
+        <tr><th scope="row"><code>--nbz-radius</code></th><td>角の丸み</td></tr>
+        <tr><th scope="row"><code>--nbz-shadow-size</code></th><td>影のずれ幅</td></tr>
+      </tbody>
+    </table>
+    <p>1つの図だけを変えるときは、自分で決めたクラスを足して、そこで変数を上書きします。この CSS は、部品の CSS より後に書いてください。</p>
+    <div class="site-code">
+      <p class="site-code__bar">CSS</p>
+      <pre tabindex="0"><code data-nbz-css="flow-custom">.my-figure {
+  --nbz-main: #a7f3d0;
+  --nbz-sub: #fed7aa;
+  --nbz-accent: #ddd6fe;
+  --nbz-radius: 4px;
+  --nbz-shadow-size: 8px;
+}</code></pre>
+    </div>
+    <p>外枠のクラスに <code>my-figure</code> を足すと、次のように変わります。</p>
+
+    <!-- nbz:sample flow-custom -->
+    <figure class="nbz nbz-figure my-figure">
+      <figcaption class="nbz-figure__caption">
+        <span class="nbz-figure__tag">切り分け</span>
+        画像が表示されないとき
+      </figcaption>
+      <ol class="nbz-flow" role="list">
+        <li class="nbz-flow__step">
+          <div class="nbz-flow__question">
+            <strong>画像のURLを直接開ける？</strong>
+          </div>
+          <p class="nbz-flow__arrow nbz-flow__arrow--no"><span class="nbz-flow__label">いいえ</span></p>
+          <div class="nbz-flow__action">
+            <strong>ファイル名と場所を見直す</strong>
+          </div>
+          <p class="nbz-flow__arrow nbz-flow__arrow--yes"><span class="nbz-flow__label">はい</span></p>
+        </li>
+        <li class="nbz-flow__goal">
+          <strong>imgタグの書き方と、CSSの大きさの指定を見直す</strong>
+        </li>
+      </ol>
+    </figure>
+    <!-- nbz:end -->
+
+    <div class="site-code">
+      <p class="site-code__bar">HTML</p>
+      <pre tabindex="0"><code data-nbz-html="flow-custom">&lt;figure class="nbz nbz-figure my-figure"&gt;
+  &lt;figcaption class="nbz-figure__caption"&gt;
+    &lt;span class="nbz-figure__tag"&gt;切り分け&lt;/span&gt;
+    画像が表示されないとき
+  &lt;/figcaption&gt;
+  &lt;ol class="nbz-flow" role="list"&gt;
+    &lt;li class="nbz-flow__step"&gt;
+      &lt;div class="nbz-flow__question"&gt;
+        &lt;strong&gt;画像のURLを直接開ける？&lt;/strong&gt;
+      &lt;/div&gt;
+      &lt;p class="nbz-flow__arrow nbz-flow__arrow--no"&gt;&lt;span class="nbz-flow__label"&gt;いいえ&lt;/span&gt;&lt;/p&gt;
+      &lt;div class="nbz-flow__action"&gt;
+        &lt;strong&gt;ファイル名と場所を見直す&lt;/strong&gt;
+      &lt;/div&gt;
+      &lt;p class="nbz-flow__arrow nbz-flow__arrow--yes"&gt;&lt;span class="nbz-flow__label"&gt;はい&lt;/span&gt;&lt;/p&gt;
+    &lt;/li&gt;
+    &lt;li class="nbz-flow__goal"&gt;
+      &lt;strong&gt;imgタグの書き方と、CSSの大きさの指定を見直す&lt;/strong&gt;
+    &lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/figure&gt;</code></pre>
+    </div>
+    <p>背景色を変えるときは、文字とのコントラスト比（明るさの差を表す値）が 4.5:1 以上になる色を選んでください。初期設定の文字色なら、淡い色はおおむね収まります。濃い色を使うと文字が読みにくくなります。</p>
+    <p>文字の大きさは、<code>.my-figure</code> に <code>font-size</code> を書くと図の中でまとめて変わります。横並びに切り替わる幅は、<code>@container</code> の <code>560px</code> で調整します。</p>
+
+    <h2 id="use">使いどころと、向かない場面</h2>
+    <h3>使いどころ</h3>
+    <ul>
+      <li>不具合の原因を、確かめやすいものから順に調べてもらうとき</li>
+      <li>問い合わせの前に、読者が自分で試せることを示すとき</li>
+      <li>「いいえ」のたびに対処が1つ決まる、一本道の判断を説明するとき</li>
+    </ul>
+    <h3>向かない場面</h3>
+    <ul>
+      <li>分かれた先でさらに分岐するとき。この部品は、本筋が1本の図だけを扱います。図を分けるか、作図ツールで描いてください</li>
+      <li>判断がなく、順に進めるだけのとき。<a href="steps.html">手順</a>のほうが短く伝わります</li>
+      <li>質問が多いとき。7つを超えるようなら、途中で図を分けると読みやすくなります</li>
+    </ul>
+
+    <p class="site-next">次のページ：<a href="steps.html">手順</a></p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p>コードは MIT-0（著作権表示なしで使えます）、文章は <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> で公開しています。</p>
+    </div>
+  </footer>
+</body>
+</html>

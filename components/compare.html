@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>比較表 | ネオブルータリズム図解の作り方</title>
+  <meta name="description" content="複数の候補を同じ観点で並べる比較表を、HTML の表と CSS で作る方法を解説します。">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/nbz-diagram.css">
+  <style>
+    /* @nbz:compare-custom */
+    .my-compare {
+      --nbz-main: #a7f3d0;
+      --nbz-accent: #fde68a;
+      --nbz-sub: #fecaca;
+      --nbz-radius: 4px;
+    }
+    /* @nbz:end */
+  </style>
+  <script src="../assets/site.js" defer></script>
+</head>
+<body>
+  <a class="site-skip" href="#main">本文へ移動</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__name" href="../index.html">ネオブルータリズム図解の作り方</a>
+      <nav aria-label="サイト内">
+        <a href="../index.html#parts">部品の一覧</a>
+        <a href="../basics.html">共通の仕組み</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main" id="main">
+    <h1>比較表</h1>
+    <p class="site-lead">複数の候補を、同じ観点で並べて見せる表です。記号と短い言葉を組にして、違いを拾いやすくします。</p>
+
+    <h2 id="sample">完成見本</h2>
+    <p>見本の右上の「CSSを外す」を押すと、HTML だけの表示と見比べられます。JavaScript が有効なときだけ出るボタンです。</p>
+
+    <!-- nbz:sample compare -->
+    <figure class="nbz nbz-figure">
+      <figcaption class="nbz-figure__caption">
+        <span class="nbz-figure__tag">比較</span>
+        図を画像で作るか、HTMLとCSSで作るか
+      </figcaption>
+      <table class="nbz-compare">
+        <thead>
+          <tr>
+            <th scope="col">観点</th>
+            <th scope="col">画像</th>
+            <th scope="col">HTMLとCSS</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">文章の修正</th>
+            <td><span class="nbz-compare__mark nbz-compare__mark--fair">△</span> 作り直す</td>
+            <td><span class="nbz-compare__mark nbz-compare__mark--good">○</span> 直すだけ</td>
+          </tr>
+          <tr>
+            <th scope="row">狭い画面</th>
+            <td><span class="nbz-compare__mark nbz-compare__mark--fair">△</span> 文字も縮む</td>
+            <td><span class="nbz-compare__mark nbz-compare__mark--good">○</span> 並べ直せる</td>
+          </tr>
+          <tr>
+            <th scope="row">自由な形</th>
+            <td><span class="nbz-compare__mark nbz-compare__mark--good">○</span> 何でも可</td>
+            <td><span class="nbz-compare__mark nbz-compare__mark--fair">△</span> 箱が中心</td>
+          </tr>
+          <tr>
+            <th scope="row">資料に転用</th>
+            <td><span class="nbz-compare__mark nbz-compare__mark--good">○</span> 貼るだけ</td>
+            <td><span class="nbz-compare__mark nbz-compare__mark--poor">×</span> 貼れない</td>
+          </tr>
+        </tbody>
+      </table>
+    </figure>
+    <!-- nbz:end -->
+
+    <h2 id="code">コピーできる HTML と CSS</h2>
+    <p>観点を増やすときは <code>tbody</code> の中の <code>tr</code> を、候補を増やすときは各行の <code>th</code> や <code>td</code> を1つずつ足します。</p>
+    <div class="site-code">
+      <p class="site-code__bar">HTML</p>
+      <pre tabindex="0"><code data-nbz-html="compare">&lt;figure class="nbz nbz-figure"&gt;
+  &lt;figcaption class="nbz-figure__caption"&gt;
+    &lt;span class="nbz-figure__tag"&gt;比較&lt;/span&gt;
+    図を画像で作るか、HTMLとCSSで作るか
+  &lt;/figcaption&gt;
+  &lt;table class="nbz-compare"&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;
+        &lt;th scope="col"&gt;観点&lt;/th&gt;
+        &lt;th scope="col"&gt;画像&lt;/th&gt;
+        &lt;th scope="col"&gt;HTMLとCSS&lt;/th&gt;
+      &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;
+        &lt;th scope="row"&gt;文章の修正&lt;/th&gt;
+        &lt;td&gt;&lt;span class="nbz-compare__mark nbz-compare__mark--fair"&gt;△&lt;/span&gt; 作り直す&lt;/td&gt;
+        &lt;td&gt;&lt;span class="nbz-compare__mark nbz-compare__mark--good"&gt;○&lt;/span&gt; 直すだけ&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;th scope="row"&gt;狭い画面&lt;/th&gt;
+        &lt;td&gt;&lt;span class="nbz-compare__mark nbz-compare__mark--fair"&gt;△&lt;/span&gt; 文字も縮む&lt;/td&gt;
+        &lt;td&gt;&lt;span class="nbz-compare__mark nbz-compare__mark--good"&gt;○&lt;/span&gt; 並べ直せる&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;th scope="row"&gt;自由な形&lt;/th&gt;
+        &lt;td&gt;&lt;span class="nbz-compare__mark nbz-compare__mark--good"&gt;○&lt;/span&gt; 何でも可&lt;/td&gt;
+        &lt;td&gt;&lt;span class="nbz-compare__mark nbz-compare__mark--fair"&gt;△&lt;/span&gt; 箱が中心&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;th scope="row"&gt;資料に転用&lt;/th&gt;
+        &lt;td&gt;&lt;span class="nbz-compare__mark nbz-compare__mark--good"&gt;○&lt;/span&gt; 貼るだけ&lt;/td&gt;
+        &lt;td&gt;&lt;span class="nbz-compare__mark nbz-compare__mark--poor"&gt;×&lt;/span&gt; 貼れない&lt;/td&gt;
+      &lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/figure&gt;</code></pre>
+    </div>
+    <div class="site-code">
+      <p class="site-code__bar">CSS</p>
+      <pre tabindex="0"><code data-nbz-css="base figure compare">/* 共通：変数と初期化 */
+.nbz {
+  --nbz-ink: #171717;
+  --nbz-paper: #fafafa;
+  --nbz-dot: #d4d4d4;
+  --nbz-card: #ffffff;
+  --nbz-main: #7dd3fc;
+  --nbz-sub: #f9a8d4;
+  --nbz-accent: #fcd34d;
+  --nbz-border-width: 2px;
+  --nbz-radius: 16px;
+  --nbz-shadow-size: 5px;
+  --nbz-border: var(--nbz-border-width) solid var(--nbz-ink);
+  --nbz-shadow: var(--nbz-shadow-size) var(--nbz-shadow-size) 0 var(--nbz-ink);
+
+  box-sizing: border-box;
+  margin: 0;
+  color: var(--nbz-ink);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+.nbz *,
+.nbz *::before,
+.nbz *::after {
+  box-sizing: border-box;
+}
+
+.nbz :where(p, ol, dl, dd) {
+  margin: 0;
+  padding: 0;
+}
+
+/* 外枠 */
+.nbz-figure {
+  container-type: inline-size;
+  padding: 1.25rem;
+  border: var(--nbz-border);
+  border-radius: var(--nbz-radius);
+  background: var(--nbz-paper) radial-gradient(var(--nbz-dot) 1px, transparent 1px) 0 0 / 16px 16px;
+}
+
+.nbz-figure__caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-bottom: 1.25rem;
+  font-size: 1.125em;
+  font-weight: 700;
+}
+
+.nbz-figure__tag {
+  padding: 0.125em 0.75em;
+  border: var(--nbz-border);
+  border-radius: 999px;
+  background: var(--nbz-accent);
+  font-size: 0.75em;
+}
+
+/* 比較表 */
+.nbz-compare {
+  width: 100%;
+  table-layout: fixed;
+  border: var(--nbz-border);
+  border-radius: var(--nbz-radius);
+  border-spacing: 0;
+  background: var(--nbz-card);
+  box-shadow: var(--nbz-shadow);
+  font-size: 0.875em;
+  text-align: left;
+}
+
+.nbz-compare th,
+.nbz-compare td {
+  padding: 0.625rem;
+  border: 0 solid var(--nbz-ink);
+  border-width: 0 var(--nbz-border-width) var(--nbz-border-width) 0;
+  vertical-align: top;
+}
+
+.nbz-compare tr &gt; :last-child {
+  border-right-width: 0;
+}
+
+.nbz-compare tbody tr:last-child &gt; * {
+  border-bottom-width: 0;
+}
+
+.nbz-compare thead th {
+  background: var(--nbz-ink);
+  color: var(--nbz-card);
+}
+
+/* 見出しの背景を角丸に合わせる。枠線と同じ色なので、すき間が出ないよう少し重ねる */
+.nbz-compare thead th:first-child {
+  border-top-left-radius: calc(var(--nbz-radius) - var(--nbz-border-width) * 2);
+}
+
+.nbz-compare thead th:last-child {
+  border-top-right-radius: calc(var(--nbz-radius) - var(--nbz-border-width) * 2);
+}
+
+.nbz-compare__mark {
+  display: grid;
+  place-items: center;
+  width: 1.75em;
+  height: 1.75em;
+  margin-bottom: 0.25rem;
+  border: var(--nbz-border);
+  border-radius: 0.375em;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.nbz-compare__mark--good {
+  background: var(--nbz-main);
+}
+
+.nbz-compare__mark--fair {
+  background: var(--nbz-accent);
+}
+
+.nbz-compare__mark--poor {
+  background: var(--nbz-sub);
+}
+
+/* 表の幅に余裕があれば、記号と文字を横に並べる */
+@container (min-width: 560px) {
+  .nbz-compare__mark {
+    display: inline-grid;
+    margin: 0 0.5em 0 0;
+  }
+}</code></pre>
+    </div>
+    <p>共通の変数も含んでいます。ほかの部品も使うなら、全部品をまとめた <a href="../assets/nbz-diagram.css">nbz-diagram.css</a> を読み込むと、重複せずに済みます。</p>
+
+    <h2 id="how">仕組み</h2>
+
+    <h3>見出しのセルに <code>scope</code> を付ける</h3>
+    <p>行と列で意味が決まる内容なので、HTML の表（<code>table</code>）で書きます。見出しのセルは <code>th</code> にして、列の見出しには <code>scope="col"</code>、行の見出しには <code>scope="row"</code> を付けます。読み上げソフトが、セルと見出しを結び付ける手がかりになります。</p>
+    <p>「CSSを外す」を押すと、枠線も色も消えますが、行と列の対応は残ります。記号と言葉の間の半角スペースは、このときに「○直すだけ」とくっつかないように入れたものです。</p>
+
+    <h3>記号には必ず言葉を添える</h3>
+    <p>色だけで良し悪しを示すと、色を見分けにくい人には伝わりません。この表では、色、記号、言葉の3つで同じことを示しています。記号だけでは「何ができないのか」がわからないため、言葉は省かないでください。</p>
+
+    <h3>表の角を丸くする</h3>
+    <p>表の枠線をまとめるときは <code>border-collapse: collapse</code> をよく使いますが、この指定では表に <code>border-radius</code> が効きません。ここでは枠線をまとめず、セルの間隔を <code>border-spacing: 0</code> で詰めています。</p>
+    <p>そのままでは隣り合う枠線が重なって太くなるので、各セルには右と下の線だけを引きます。</p>
+    <div class="site-code">
+      <p class="site-code__bar">CSS（抜粋）</p>
+      <pre tabindex="0"><code data-nbz-excerpt>border: 0 solid var(--nbz-ink);
+border-width: 0 var(--nbz-border-width) var(--nbz-border-width) 0;</code></pre>
+    </div>
+    <p>いちばん右の列と最後の行では、表の外枠と重なる線を消しています。</p>
+
+    <h3>狭い幅でも表のまま見せる</h3>
+    <p><code>table-layout: fixed</code> は、中の文字数に関係なく列の幅を決める指定です。この表では列が同じ幅になり、長い言葉はセルの中で折り返すので、表が画面からはみ出しません。</p>
+    <p>さらに、狭い幅では記号を言葉の上に、広い幅では横に置きます。切り替えには、コンテナクエリ（外側の要素の大きさに応じて CSS を変える仕組み）を使っています。</p>
+
+    <h2 id="custom">色や大きさの変え方</h2>
+    <table class="site-table">
+      <thead>
+        <tr><th scope="col">変数</th><th scope="col">変わるもの</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row"><code>--nbz-main</code></th><td>○ の背景色</td></tr>
+        <tr><th scope="row"><code>--nbz-accent</code></th><td>△ と、図のラベルの背景色</td></tr>
+        <tr><th scope="row"><code>--nbz-sub</code></th><td>× の背景色</td></tr>
+        <tr><th scope="row"><code>--nbz-ink</code></th><td>見出しの背景、文字、枠線、影の色</td></tr>
+      </tbody>
+    </table>
+    <p>枠線や影など、全部品に共通する変数は<a href="../basics.html#variables">共通の仕組み</a>にまとめています。次は、色と角丸を変え、候補を3つにした例です。</p>
+    <div class="site-code">
+      <p class="site-code__bar">CSS</p>
+      <pre tabindex="0"><code data-nbz-css="compare-custom">.my-compare {
+  --nbz-main: #a7f3d0;
+  --nbz-accent: #fde68a;
+  --nbz-sub: #fecaca;
+  --nbz-radius: 4px;
+}</code></pre>
+    </div>
+
+    <!-- nbz:sample compare-custom -->
+    <figure class="nbz nbz-figure my-compare">
+      <figcaption class="nbz-figure__caption">
+        <span class="nbz-figure__tag">比較</span>
+        画像形式の選び方
+      </figcaption>
+      <table class="nbz-compare">
+        <thead>
+          <tr>
+            <th scope="col">観点</th>
+            <th scope="col">SVG</th>
+            <th scope="col">PNG</th>
+            <th scope="col">JPEG</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">拡大</th>
+            <td><span class="nbz-compare__mark nbz-compare__mark--good">○</span> きれい</td>
+            <td><span class="nbz-compare__mark nbz-compare__mark--poor">×</span> 粗い</td>
+            <td><span class="nbz-compare__mark nbz-compare__mark--poor">×</span> 粗い</td>
+          </tr>
+          <tr>
+            <th scope="row">透明な背景</th>
+            <td><span class="nbz-compare__mark nbz-compare__mark--good">○</span> 使える</td>
+            <td><span class="nbz-compare__mark nbz-compare__mark--good">○</span> 使える</td>
+            <td><span class="nbz-compare__mark nbz-compare__mark--poor">×</span> 不可</td>
+          </tr>
+          <tr>
+            <th scope="row">写真</th>
+            <td><span class="nbz-compare__mark nbz-compare__mark--poor">×</span> 不向き</td>
+            <td><span class="nbz-compare__mark nbz-compare__mark--fair">△</span> 重め</td>
+            <td><span class="nbz-compare__mark nbz-compare__mark--good">○</span> 向く</td>
+          </tr>
+        </tbody>
+      </table>
+    </figure>
+    <!-- nbz:end -->
+
+    <div class="site-code">
+      <p class="site-code__bar">HTML</p>
+      <pre tabindex="0"><code data-nbz-html="compare-custom">&lt;figure class="nbz nbz-figure my-compare"&gt;
+  &lt;figcaption class="nbz-figure__caption"&gt;
+    &lt;span class="nbz-figure__tag"&gt;比較&lt;/span&gt;
+    画像形式の選び方
+  &lt;/figcaption&gt;
+  &lt;table class="nbz-compare"&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;
+        &lt;th scope="col"&gt;観点&lt;/th&gt;
+        &lt;th scope="col"&gt;SVG&lt;/th&gt;
+        &lt;th scope="col"&gt;PNG&lt;/th&gt;
+        &lt;th scope="col"&gt;JPEG&lt;/th&gt;
+      &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;
+        &lt;th scope="row"&gt;拡大&lt;/th&gt;
+        &lt;td&gt;&lt;span class="nbz-compare__mark nbz-compare__mark--good"&gt;○&lt;/span&gt; きれい&lt;/td&gt;
+        &lt;td&gt;&lt;span class="nbz-compare__mark nbz-compare__mark--poor"&gt;×&lt;/span&gt; 粗い&lt;/td&gt;
+        &lt;td&gt;&lt;span class="nbz-compare__mark nbz-compare__mark--poor"&gt;×&lt;/span&gt; 粗い&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;th scope="row"&gt;透明な背景&lt;/th&gt;
+        &lt;td&gt;&lt;span class="nbz-compare__mark nbz-compare__mark--good"&gt;○&lt;/span&gt; 使える&lt;/td&gt;
+        &lt;td&gt;&lt;span class="nbz-compare__mark nbz-compare__mark--good"&gt;○&lt;/span&gt; 使える&lt;/td&gt;
+        &lt;td&gt;&lt;span class="nbz-compare__mark nbz-compare__mark--poor"&gt;×&lt;/span&gt; 不可&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;th scope="row"&gt;写真&lt;/th&gt;
+        &lt;td&gt;&lt;span class="nbz-compare__mark nbz-compare__mark--poor"&gt;×&lt;/span&gt; 不向き&lt;/td&gt;
+        &lt;td&gt;&lt;span class="nbz-compare__mark nbz-compare__mark--fair"&gt;△&lt;/span&gt; 重め&lt;/td&gt;
+        &lt;td&gt;&lt;span class="nbz-compare__mark nbz-compare__mark--good"&gt;○&lt;/span&gt; 向く&lt;/td&gt;
+      &lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/figure&gt;</code></pre>
+    </div>
+    <p>候補が3つになると、スマートフォンでは1列がとても狭くなります。セルの言葉は3文字以内に抑えると、途中で改行されずに済みます。</p>
+
+    <h2 id="use">使いどころと、向かない場面</h2>
+    <h3>使いどころ</h3>
+    <ul>
+      <li>2つか3つの候補から、条件に合うものを選んでもらうとき</li>
+      <li>変更の前と後で、何が変わるかを並べて見せるとき</li>
+    </ul>
+    <h3>向かない場面</h3>
+    <ul>
+      <li>候補が4つ以上あるとき。狭い画面では読めないので、候補を絞るか、表を分けてください</li>
+      <li>理由の説明が長いとき。表には結論だけを置き、理由は本文に書いてください</li>
+      <li>数値の大小や変化を見せたいとき。グラフのほうが差をつかみやすくなります</li>
+    </ul>
+
+    <p class="site-next">次のページ：<a href="note.html">注意書き</a></p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p>コードは MIT-0（著作権表示なしで使えます）、文章は <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> で公開しています。</p>
+    </div>
+  </footer>
+</body>
+</html>

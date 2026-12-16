@@ -1,0 +1,451 @@
+/* ネオブルータリズム図解（nbz）
+   このファイルだけで使えます。ライセンス：MIT-0
+   「@nbz:」の行は、解説ページへ書き写す範囲の目印です。消しても表示は変わりません。 */
+
+/* @nbz:base */
+/* 共通：変数と初期化 */
+.nbz {
+  --nbz-ink: #171717;
+  --nbz-paper: #fafafa;
+  --nbz-dot: #d4d4d4;
+  --nbz-card: #ffffff;
+  --nbz-main: #7dd3fc;
+  --nbz-sub: #f9a8d4;
+  --nbz-accent: #fcd34d;
+  --nbz-border-width: 2px;
+  --nbz-radius: 16px;
+  --nbz-shadow-size: 5px;
+  --nbz-border: var(--nbz-border-width) solid var(--nbz-ink);
+  --nbz-shadow: var(--nbz-shadow-size) var(--nbz-shadow-size) 0 var(--nbz-ink);
+
+  box-sizing: border-box;
+  margin: 0;
+  color: var(--nbz-ink);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+.nbz *,
+.nbz *::before,
+.nbz *::after {
+  box-sizing: border-box;
+}
+
+.nbz :where(p, ol, dl, dd) {
+  margin: 0;
+  padding: 0;
+}
+/* @nbz:end */
+
+/* @nbz:figure */
+/* 外枠 */
+.nbz-figure {
+  container-type: inline-size;
+  padding: 1.25rem;
+  border: var(--nbz-border);
+  border-radius: var(--nbz-radius);
+  background: var(--nbz-paper) radial-gradient(var(--nbz-dot) 1px, transparent 1px) 0 0 / 16px 16px;
+}
+
+.nbz-figure__caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-bottom: 1.25rem;
+  font-size: 1.125em;
+  font-weight: 700;
+}
+
+.nbz-figure__tag {
+  padding: 0.125em 0.75em;
+  border: var(--nbz-border);
+  border-radius: 999px;
+  background: var(--nbz-accent);
+  font-size: 0.75em;
+}
+/* @nbz:end */
+
+/* @nbz:flow */
+/* 切り分けフロー図 */
+.nbz-flow {
+  counter-reset: nbz-flow;
+  list-style: none;
+}
+
+.nbz-flow__step {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  grid-template-areas:
+    "question question"
+    "yes      no"
+    "yes      action";
+}
+
+.nbz-flow__question,
+.nbz-flow__action,
+.nbz-flow__goal {
+  padding: 0.75rem 1rem;
+  border: var(--nbz-border);
+  border-radius: var(--nbz-radius);
+  box-shadow: var(--nbz-shadow);
+}
+
+.nbz-flow__question {
+  counter-increment: nbz-flow;
+  grid-area: question;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: center;
+  column-gap: 0.75rem;
+  background: var(--nbz-main);
+}
+
+.nbz-flow__question::before {
+  content: counter(nbz-flow);
+  grid-row: 1 / span 2;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: var(--nbz-border);
+  border-radius: 50%;
+  background: var(--nbz-card);
+  font-weight: 700;
+}
+
+.nbz-flow__action {
+  grid-area: action;
+  align-content: center;
+  margin-bottom: 1.5rem;
+  background: var(--nbz-sub);
+}
+
+.nbz-flow__goal {
+  background: var(--nbz-accent);
+}
+
+.nbz-flow strong {
+  display: block;
+  font-weight: 700;
+}
+
+.nbz-flow__note {
+  font-size: 0.875em;
+}
+
+/* 矢印：線、ラベル、矢じりの順に並ぶ */
+.nbz-flow__arrow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 0.875em;
+  font-weight: 700;
+}
+
+.nbz-flow__arrow::before {
+  content: "";
+  flex: none;
+  width: var(--nbz-border-width);
+  height: 1rem;
+  background: var(--nbz-ink);
+}
+
+.nbz-flow__arrow::after {
+  --nbz-line-start: calc(50% - var(--nbz-border-width) / 2);
+  --nbz-line-end: calc(50% + var(--nbz-border-width) / 2);
+
+  content: "";
+  flex: 1 0 1.25rem;
+  width: 14px;
+  background: var(--nbz-ink);
+  clip-path: polygon(
+    var(--nbz-line-start) 0,
+    var(--nbz-line-end) 0,
+    var(--nbz-line-end) calc(100% - 10px),
+    100% calc(100% - 10px),
+    50% 100%,
+    0 calc(100% - 10px),
+    var(--nbz-line-start) calc(100% - 10px)
+  );
+}
+
+.nbz-flow__label {
+  padding: 0 0.625em;
+  border: var(--nbz-border);
+  border-radius: 999px;
+  background: var(--nbz-card);
+  white-space: nowrap;
+}
+
+.nbz-flow__arrow--yes {
+  grid-area: yes;
+}
+
+.nbz-flow__arrow--no {
+  grid-area: no;
+}
+
+/* 図の内側が560px以上なら、対処を質問の右に置く */
+@container (min-width: 560px) {
+  .nbz-flow__step {
+    grid-template-columns: minmax(0, 1.15fr) 7rem minmax(0, 1fr);
+    grid-template-areas:
+      "question no action"
+      "yes      .  .";
+  }
+
+  .nbz-flow__action {
+    margin-bottom: 0;
+  }
+
+  .nbz-flow__arrow--no {
+    flex-direction: row;
+  }
+
+  .nbz-flow__arrow--no::before {
+    width: 1.25rem;
+    height: var(--nbz-border-width);
+  }
+
+  .nbz-flow__arrow--no::after {
+    width: auto;
+    height: 14px;
+    clip-path: polygon(
+      0 var(--nbz-line-start),
+      calc(100% - 10px) var(--nbz-line-start),
+      calc(100% - 10px) 0,
+      100% 50%,
+      calc(100% - 10px) 100%,
+      calc(100% - 10px) var(--nbz-line-end),
+      0 var(--nbz-line-end)
+    );
+  }
+}
+/* @nbz:end */
+
+/* @nbz:steps */
+/* 手順 */
+.nbz-steps {
+  --nbz-steps-gap: 2rem;
+
+  counter-reset: nbz-steps;
+  display: grid;
+  gap: var(--nbz-steps-gap);
+  list-style: none;
+}
+
+.nbz-steps__item {
+  counter-increment: nbz-steps;
+  position: relative;
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  border: var(--nbz-border);
+  border-radius: var(--nbz-radius);
+  background: var(--nbz-card);
+  box-shadow: var(--nbz-shadow);
+}
+
+.nbz-steps__item::before {
+  --nbz-inner-radius: calc(var(--nbz-radius) - var(--nbz-border-width));
+
+  content: counter(nbz-steps);
+  display: grid;
+  place-items: center;
+  border-right: var(--nbz-border);
+  border-radius: var(--nbz-inner-radius) 0 0 var(--nbz-inner-radius);
+  background: var(--nbz-main);
+  font-size: 1.25em;
+  font-weight: 700;
+}
+
+/* 次の手順へ向かう矢印 */
+.nbz-steps__item:not(:last-child)::after {
+  --nbz-line-start: calc(50% - var(--nbz-border-width) / 2);
+  --nbz-line-end: calc(50% + var(--nbz-border-width) / 2);
+
+  content: "";
+  position: absolute;
+  top: calc(100% + var(--nbz-border-width));
+  left: calc(1.75rem - 7px);
+  width: 14px;
+  height: var(--nbz-steps-gap);
+  background: var(--nbz-ink);
+  clip-path: polygon(
+    var(--nbz-line-start) 0,
+    var(--nbz-line-end) 0,
+    var(--nbz-line-end) calc(100% - 10px),
+    100% calc(100% - 10px),
+    50% 100%,
+    0 calc(100% - 10px),
+    var(--nbz-line-start) calc(100% - 10px)
+  );
+}
+
+.nbz-steps__body {
+  padding: 0.75rem 1rem;
+}
+
+.nbz-steps__body strong {
+  display: block;
+  font-weight: 700;
+}
+
+.nbz-steps__note {
+  font-size: 0.875em;
+}
+/* @nbz:end */
+
+/* @nbz:compare */
+/* 比較表 */
+.nbz-compare {
+  width: 100%;
+  table-layout: fixed;
+  border: var(--nbz-border);
+  border-radius: var(--nbz-radius);
+  border-spacing: 0;
+  background: var(--nbz-card);
+  box-shadow: var(--nbz-shadow);
+  font-size: 0.875em;
+  text-align: left;
+}
+
+.nbz-compare th,
+.nbz-compare td {
+  padding: 0.625rem;
+  border: 0 solid var(--nbz-ink);
+  border-width: 0 var(--nbz-border-width) var(--nbz-border-width) 0;
+  vertical-align: top;
+}
+
+.nbz-compare tr > :last-child {
+  border-right-width: 0;
+}
+
+.nbz-compare tbody tr:last-child > * {
+  border-bottom-width: 0;
+}
+
+.nbz-compare thead th {
+  background: var(--nbz-ink);
+  color: var(--nbz-card);
+}
+
+/* 見出しの背景を角丸に合わせる。枠線と同じ色なので、すき間が出ないよう少し重ねる */
+.nbz-compare thead th:first-child {
+  border-top-left-radius: calc(var(--nbz-radius) - var(--nbz-border-width) * 2);
+}
+
+.nbz-compare thead th:last-child {
+  border-top-right-radius: calc(var(--nbz-radius) - var(--nbz-border-width) * 2);
+}
+
+.nbz-compare__mark {
+  display: grid;
+  place-items: center;
+  width: 1.75em;
+  height: 1.75em;
+  margin-bottom: 0.25rem;
+  border: var(--nbz-border);
+  border-radius: 0.375em;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.nbz-compare__mark--good {
+  background: var(--nbz-main);
+}
+
+.nbz-compare__mark--fair {
+  background: var(--nbz-accent);
+}
+
+.nbz-compare__mark--poor {
+  background: var(--nbz-sub);
+}
+
+/* 表の幅に余裕があれば、記号と文字を横に並べる */
+@container (min-width: 560px) {
+  .nbz-compare__mark {
+    display: inline-grid;
+    margin: 0 0.5em 0 0;
+  }
+}
+/* @nbz:end */
+
+/* @nbz:note */
+/* 注意書き */
+.nbz-note {
+  --nbz-note-color: var(--nbz-main);
+
+  margin-block: 2rem;
+  padding: 0 1.25rem 1rem;
+  border: var(--nbz-border);
+  border-radius: var(--nbz-radius);
+  background: var(--nbz-note-color);
+  box-shadow: var(--nbz-shadow);
+}
+
+.nbz-note--caution {
+  --nbz-note-color: var(--nbz-accent);
+}
+
+.nbz-note--important {
+  --nbz-note-color: var(--nbz-sub);
+}
+
+/* ラベルを高さの半分だけ上げて、枠線に重ねる */
+.nbz-note__label {
+  width: fit-content;
+  padding: 0 0.875em;
+  border: var(--nbz-border);
+  border-radius: 999px;
+  background: var(--nbz-card);
+  font-size: 0.875em;
+  font-weight: 700;
+  transform: translateY(-50%);
+}
+
+.nbz-note__text + .nbz-note__text {
+  margin-top: 0.5rem;
+}
+/* @nbz:end */
+
+/* @nbz:terms */
+/* 用語カード */
+.nbz-terms {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1.25rem;
+}
+
+.nbz-terms__card {
+  border: var(--nbz-border);
+  border-radius: var(--nbz-radius);
+  background: var(--nbz-card);
+  box-shadow: var(--nbz-shadow);
+}
+
+.nbz-terms__name {
+  --nbz-inner-radius: calc(var(--nbz-radius) - var(--nbz-border-width));
+
+  padding: 0.5rem 1rem;
+  border-bottom: var(--nbz-border);
+  border-radius: var(--nbz-inner-radius) var(--nbz-inner-radius) 0 0;
+  background: var(--nbz-main);
+  font-weight: 700;
+}
+
+.nbz-terms__alias {
+  display: block;
+  font-size: 0.8125em;
+  font-weight: 400;
+}
+
+.nbz-terms__text {
+  padding: 0.75rem 1rem;
+  font-size: 0.9375em;
+}
+/* @nbz:end */
